@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it" class="mf" data-sheet="mf1">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematica finanziaria · Foglio 1: Regimi finanziari e tassi</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Matematica finanziaria · fogli di esercizi</a> · Foglio 1</div>
+<h1>Regimi finanziari e tassi</h1>
+<p class="lede">Capitolo 1: interesse semplice, composto e anticipato, tassi equivalenti, tasso medio, scindibilità e forza di interesse. È la base di tutto il resto: prima di passare alle rendite devi saper fare questi esercizi a occhi chiusi.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>RIS: M = C(1 + i·t); tassi equivalenti i<sub>k</sub> = i/k</li><li>RIC: M = C(1+i)<sup>t</sup>; tassi equivalenti 1 + i = (1 + i<sub>k</sub>)<sup>k</sup>; TAN j<sub>k</sub> = k·i<sub>k</sub></li><li>RIA (sconto commerciale): V = S(1 − d·t), u(t) = 1/(1 − d·t), valido per t &lt; 1/d</li><li>Su un periodo: d = i/(1+i), i = d/(1−d)</li><li>Scindibilità: u(t<sub>1</sub>+t<sub>2</sub>) = u(t<sub>1</sub>)u(t<sub>2</sub>); forza di interesse δ(t) = u′(t)/u(t)</li><li>Convenzione lineare: (1+i)<sup>n</sup>(1 + i·f); esponenziale: (1+i)<sup>n+f</sup></li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Montante in interesse semplice</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Impieghi 5 000.00 € per 9 mesi in regime di interesse semplice (RIS) al tasso annuo del 4%. Calcola il montante e l’interesse.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Quanto avrai alla fine (montante M) e quanto hai guadagnato (interesse I = M − C).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Il tasso è <b>annuo</b>, quindi anche il tempo va espresso <b>in anni</b>: 9 mesi = 9/12 = 0.75 anni. Questo è il passaggio dove si sbaglia più spesso: tasso e tempo devono avere la stessa unità.</li><li>Nel RIS l’interesse è proporzionale al tempo: il fattore di montante è u(t) = 1 + i·t.<div class="f">M = C·(1 + i·t) = 5 000.00·(1 + 0.04·0.75) = 5 000.00·1.03 = 5 150.00 €</div></li><li>L’interesse è la differenza: I = M − C = 5 150.00 − 5 000.00 = 150.00 €. Controllo: I = C·i·t = 5 000.00·0.04·0.75 = 150.00 €.</li></ol>
+<div class="res"><b>Risultato.</b> M = 5 150.00 €, I = 150.00 €.</div><div class="warn"><b>Attenzione.</b> Se scrivi 1 + 0.04·9 stai usando 9 <i>anni</i>: il montante verrebbe 6800 €, un risultato assurdo per 9 mesi.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Trovare capitale e tasso da due montanti</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Un capitale C è impiegato in regime semplice a tasso annuo costante. Se resta impiegato 6 mesi produce un montante di 12 360 €; se resta impiegato 8 mesi produce un montante di 12 480 €. Qual è il capitale impiegato? E il tasso annuo?</p><p>(a) 12 840 &nbsp; (b) 480 &nbsp; (c) 12 000 &nbsp; (d) non si può rispondere perché manca il tasso</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Due incognite (C e i) e due informazioni (i due montanti): si può risolvere, quindi la (d) è falsa in partenza.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Nel RIS l’interesse cresce in modo <b>lineare</b>: ogni mese aggiunge sempre la stessa somma C·i/12. Passando da 6 a 8 mesi il montante sale di 12 480 − 12 360 = 120 € in 2 mesi, cioè 60 € al mese.</li><li>In 6 mesi l’interesse è 6·60 = 360 €. Il capitale è il montante meno l’interesse: C = 12 360 − 360 = <b>12 000 €</b>.</li><li>Il tasso: l’interesse mensile è C·i/12 = 60, quindi i = 60·12/12 000 = 0.06 = <b>6%</b> annuo.</li><li>Verifica: 12 000·(1 + 0.06·8/12) = 12 480 €. Torna.</li></ol>
+<div class="res"><b>Risultato.</b> C = 12 000 € (risposta c), tasso annuo 6%.</div><div class="warn"><b>Attenzione.</b> La risposta (b) 480 è l’interesse degli 8 mesi, non il capitale: è il distrattore tipico.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Interesse composto con una frazione d’anno</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Impieghi 8 000 € in regime di interesse composto (RIC) al 5% annuo per 3 anni e 4 mesi. Calcola il montante (a) con la convenzione esponenziale e (b) con la convenzione lineare.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Lo stesso montante calcolato in due modi diversi per la parte frazionaria del tempo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Tempo in anni: 3 anni e 4 mesi = 3 + 4/12 = 3.3333 anni. Parte intera n = 3, parte frazionaria f = 4/12 = 0.3333.</li><li><b>Convenzione esponenziale</b>: si usa la legge composta anche per la frazione, cioè si eleva al tempo totale.<div class="f">M = C·(1+i)<sup>t</sup> = 8 000·1.05<sup>3.3333</sup> = 8 000·1.176606 = 9 412.85 €</div></li><li><b>Convenzione lineare</b>: composto per gli anni interi, semplice per la frazione.<div class="f">M = C·(1+i)<sup>n</sup>·(1 + i·f) = 8 000·1.05<sup>3</sup>·(1 + 0.05·0.3333) = 8 000·1.157625·1.016667 = 9 415.35 €</div></li><li>La lineare dà un po’ di più (2.50 €): per una frazione d’anno (t &lt; 1) il fattore semplice 1 + i·t è maggiore del fattore composto (1+i)<sup>t</sup>.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 9 412.85 €; (b) 9 415.35 €.</div><div class="warn"><b>Attenzione.</b> Se il testo non dice nulla, nel RIC si usa la convenzione esponenziale, cioè la formula C·(1+i)<sup>t</sup> con t non intero.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Tassi equivalenti in regime composto</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>(a) Calcola il tasso trimestrale equivalente al tasso annuo del 6.5% in capitalizzazione composta (almeno 4 cifre decimali).<br>(b) Calcola il tasso mensile equivalente allo stesso tasso annuo.<br>(c) Un conto rende il 3% semestrale: qual è il tasso annuo equivalente?<br>(d) Qual è il tasso annuo nominale convertibile trimestralmente (TAN, j<sub>4</sub>) corrispondente al punto (a)?</p><p>Per (a) le opzioni d’esame erano: 1.5868% · 2.4695% · 1.625% · 1.8245%</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Tassi riferiti a periodi diversi che, applicati per lo stesso tempo, producono lo stesso montante.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>«Equivalenti» significa: impiegando 1 € per un anno ottengo lo stesso montante usando il tasso annuo oppure il tasso di periodo per k periodi. In RIC:<div class="f">(1 + i) = (1 + i<sub>k</sub>)<sup>k</sup> &nbsp;⇒&nbsp; i<sub>k</sub> = (1 + i)<sup>1/k</sup> − 1</div></li><li>(a) Un anno ha k = 4 trimestri: i<sub>4</sub> = 1.065<sup>1/4</sup> − 1 = 0.015868 = <b>1.5868%</b>. (Sulla calcolatrice: 1.065 ^ 0.25.)</li><li>(b) k = 12: i<sub>12</sub> = 1.065<sup>1/12</sup> − 1 = 0.005262 = <b>0.5262%</b>.</li><li>(c) Qui conosci il tasso di periodo e vuoi quello annuo: (1 + i) = (1 + 0.03)<sup>2</sup> ⇒ i = 1.03<sup>2</sup> − 1 = 0.0609 = <b>6.09%</b>. È più del doppio del 3% perché gli interessi del primo semestre producono interessi nel secondo.</li><li>(d) Il TAN convertibile k volte è solo «tasso di periodo per numero di periodi»: j<sub>4</sub> = 4·i<sub>4</sub> = 4·1.5868% = <b>6.3473%</b>. Il TAN è un tasso <i>nominale</i>: non va mai usato direttamente nelle formule del RIC, serve solo per ricavare i<sub>k</sub> = j<sub>k</sub>/k.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 1.5868% (prima opzione); (b) 0.5262%; (c) 6.09%; (d) 6.3473%.</div><div class="warn"><b>Attenzione.</b> 1.625% (cioè 6.5%/4) è il tasso equivalente <b>in regime semplice</b>, non in composto: è la trappola dell’esame.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Tassi equivalenti in regime semplice</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>In regime di interesse semplice, quale tasso mensile è equivalente al 6% annuo? E quale tasso semestrale? Confronta con il regime composto.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Come cambia la regola dei tassi equivalenti passando dal regime semplice a quello composto.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Nel RIS il montante di 1 € in un anno è 1 + i; con il tasso di periodo è 1 + i<sub>k</sub>·k (k periodi, interesse semplice, niente interessi sugli interessi). Uguagliando:<div class="f">1 + i = 1 + k·i<sub>k</sub> &nbsp;⇒&nbsp; i<sub>k</sub> = i / k</div></li><li>Mensile: i<sub>12</sub> = 6%/12 = <b>0.5%</b>. Semestrale: i<sub>2</sub> = 6%/2 = <b>3%</b>.</li><li>In RIC invece: i<sub>12</sub> = 1.06<sup>1/12</sup> − 1 = 0.4868% e i<sub>2</sub> = 1.06<sup>1/2</sup> − 1 = 2.9563%: sono <b>più bassi</b>, perché in composto gli interessi dei periodi precedenti fruttano a loro volta, quindi basta un tasso di periodo più piccolo per arrivare allo stesso 6% annuo.</li></ol>
+<div class="res"><b>Risultato.</b> RIS: 0.5% mensile, 3% semestrale. RIC: 0.4868% mensile, 2.9563% semestrale.</div><div class="warn"><b>Attenzione.</b> Dividere il tasso per k è corretto <b>solo</b> nel regime semplice (e per passare dal TAN al tasso di periodo).</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es6">
+<div class="exh"><span class="num">6</span><h2>Sconto commerciale (interesse anticipato)</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Una cambiale di 10 000 € scade tra 3 mesi. La banca la sconta in regime di interesse anticipato (sconto commerciale) al tasso di sconto annuo d = 8%.<br>(a) Quanto incassi oggi?<br>(b) Qual è il tasso di interesse trimestrale implicito dell’operazione? E il tasso annuo equivalente in composto?<br>(c) Entro quale durata ha senso questo regime?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il valore attuale con lo sconto commerciale e il «vero» costo dell’operazione espresso come tasso di interesse.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Nel regime dell’interesse anticipato il fattore di sconto è lineare: v(t) = 1 − d·t (t in anni).<div class="f">V = S·(1 − d·t) = 10 000·(1 − 0.08·0.25) = 10 000·0.98 = 9 800.00 €</div></li><li>Lo sconto trattenuto è 200.00 €. Ma tu ricevi 9 800.00 €, non 10 000: il tasso di interesse si calcola sul capitale che ricevi davvero.<div class="f">i<sub>trim</sub> = <span class="fr"><span>S − V</span><span>V</span></span> = <span class="fr"><span>200.00</span><span>9 800.00</span></span> = 2.0408%</div>È più del 2% (= 8%·¼) proprio perché l’interesse è pagato in anticipo.</li><li>Annuo equivalente in composto: (1 + 2.0408%)<sup>4</sup> − 1 = 8.4166%.</li><li>(c) Il fattore di sconto 1 − d·t deve restare positivo: t &lt; 1/d = 1/0.08 = 12.5 anni. Oltre, il valore attuale verrebbe zero o negativo: per questo lo sconto commerciale si usa solo per scadenze brevi. Il fattore di montante corrispondente è u(t) = 1/(1 − d·t).</li></ol>
+<div class="res"><b>Risultato.</b> (a) 9 800.00 €; (b) 2.0408% trimestrale, 8.4166% annuo composto; (c) solo per t &lt; 12.5 anni.</div><div class="warn"><b>Attenzione.</b> Tasso di sconto d e tasso di interesse i non sono la stessa cosa: d si applica al valore futuro, i al capitale presente.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="6"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es7">
+<div class="exh"><span class="num">7</span><h2>Tasso di interesse e tasso di sconto</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>(a) In un anno il tasso di interesse è del 5%. Qual è il tasso di sconto annuo corrispondente?<br>(b) Il tasso di sconto annuo è del 4%. Qual è il tasso di interesse?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il legame tra i (interesse rispetto al capitale iniziale) e d (sconto rispetto al capitale finale) sullo stesso periodo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Su un periodo: chi presta 1 € oggi riceve 1 + i domani. Il tasso di <b>interesse</b> rapporta l’interesse al capitale iniziale (1), il tasso di <b>sconto</b> lo rapporta al capitale finale (1 + i):<div class="f">d = <span class="fr"><span>i</span><span>1 + i</span></span> &nbsp;&nbsp;&nbsp; i = <span class="fr"><span>d</span><span>1 − d</span></span></div></li><li>(a) d = 0.05/1.05 = 0.047619 = <b>4.7619%</b>.</li><li>(b) i = 0.04/0.96 = 0.041667 = <b>4.1667%</b>.</li><li>Nota che d &lt; i sempre (si divide per un numero maggiore di 1). In più d = i·v con v = 1/(1+i): lo sconto è l’interesse «portato indietro» di un periodo.</li></ol>
+<div class="res"><b>Risultato.</b> (a) d = 4.7619%; (b) i = 4.1667%.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="7"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es8">
+<div class="exh"><span class="num">8</span><h2>Confronto tra regime semplice, composto e anticipato</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Con tasso annuo di interesse i = 10% (e, per il regime anticipato, il tasso di sconto equivalente su un anno d = i/(1+i)), calcola il fattore di montante dei tre regimi per t = 0.5, 1 e 2 anni. Cosa osservi?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Quale regime dà il montante più alto, a seconda della durata.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Fattori di montante: RIS u = 1 + i·t; RIC u = (1+i)<sup>t</sup>; RIA u = 1/(1 − d·t) con d = 0.10/1.10 = 0.090909.</li><li>Calcoli:<div class="tw"><table class=""><thead><tr><th>t (anni)</th><th>RIS</th><th>RIC</th><th>RIA</th></tr></thead><tbody><tr><td>0.5</td><td>1.05000</td><td>1.04881</td><td>1.04762</td></tr><tr><td>1.0</td><td>1.10000</td><td>1.10000</td><td>1.10000</td></tr><tr><td>2.0</td><td>1.20000</td><td>1.21000</td><td>1.22222</td></tr></tbody></table></div></li><li>Per t = 1 i tre regimi coincidono (li abbiamo resi equivalenti sull’anno). <b>Prima di un anno</b> (t = 0.5): RIA &lt; RIC &lt; RIS, il semplice rende di più. <b>Dopo un anno</b> (t = 2): RIS &lt; RIC &lt; RIA.</li><li>Il motivo: (1+i)<sup>t</sup> è una curva convessa, la retta 1 + i·t la taglia in t = 0 e t = 1, quindi sta sopra tra 0 e 1 e sotto dopo. Il fattore anticipato cresce ancora più in fretta e va all’infinito per t → 1/d.</li></ol>
+<div class="res"><b>Risultato.</b> Per t &lt; 1: RIS &gt; RIC &gt; RIA. Per t = 1: uguali. Per t &gt; 1: RIA &gt; RIC &gt; RIS.</div><div class="warn"><b>Attenzione.</b> All’esame chiedono spesso il confronto senza numeri: ricorda il disegno (retta, curva esponenziale, iperbole) e il punto d’incontro in t = 1.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="8"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es9">
+<div class="exh"><span class="num">9</span><h2>Tassi variabili e tasso medio</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>(a) Un capitale è impiegato in RIC per 3 anni: 3% il primo anno, 4% il secondo, 5% il terzo. Qual è il tasso annuo medio (costante) che dà lo stesso montante?<br>(b) Il tasso biennale i<sub>0.5</sub> che, a parità di capitale, produce lo stesso montante ottenuto usando il tasso semestrale i<sub>2</sub> per il primo anno e il tasso trimestrale i<sub>4</sub> per il secondo è: <br>(a) (1+i<sub>2</sub>)<sup>2</sup>(1+i<sub>4</sub>)<sup>4</sup> &nbsp; (b) (1+i<sub>2</sub>)<sup>2</sup>(1+i<sub>4</sub>)<sup>4</sup> − 1 &nbsp; (c) 2i<sub>2</sub> + i<sub>4</sub> &nbsp; (d) (1+i<sub>2</sub>)<sup>6</sup>(1+i<sub>4</sub>)<sup>3</sup> − 1</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Come combinare tassi diversi in periodi diversi in un unico tasso equivalente.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>In RIC il montante di 1 € dopo i tre anni è il prodotto dei fattori di ciascun anno: 1.03·1.04·1.05 = 1.124760.</li><li>Il tasso medio i<sub>m</sub> è quello costante che dà lo stesso fattore: (1 + i<sub>m</sub>)<sup>3</sup> = 1.124760 ⇒ i<sub>m</sub> = 1.124760<sup>1/3</sup> − 1 = <b>3.9968%</b>. È vicino alla media aritmetica (4%) ma un po’ più basso: è una media <i>geometrica</i> dei fattori.</li><li>(b) Primo anno: 2 semestri al tasso i<sub>2</sub> ⇒ fattore (1+i<sub>2</sub>)<sup>2</sup>. Secondo anno: 4 trimestri al tasso i<sub>4</sub> ⇒ fattore (1+i<sub>4</sub>)<sup>4</sup>. Il biennio intero ha fattore (1+i<sub>2</sub>)<sup>2</sup>(1+i<sub>4</sub>)<sup>4</sup>.</li><li>Il tasso biennale è il fattore meno 1 (un tasso è sempre «fattore − 1»): i<sub>0.5</sub> = (1+i<sub>2</sub>)<sup>2</sup>(1+i<sub>4</sub>)<sup>4</sup> − 1. Il pedice 0.5 vuol dire k = 0.5 periodi all’anno, cioè un periodo lungo due anni.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 3.9968%; (b) risposta (b).</div><div class="warn"><b>Attenzione.</b> L’opzione (a) dimentica il «− 1»: quello è un fattore di montante, non un tasso.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="9"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es10">
+<div class="exh"><span class="num">10</span><h2>Scindibilità: definizione e dimostrazione</h2><span class="lvl teoria">Teoria da esame</span></div>
+<div class="text"><p>Definisci la scindibilità di una legge finanziaria scrivendo la relazione che deve soddisfare il fattore di montante. Dimostra che il regime a interesse composto è scindibile e che quello semplice non lo è.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Una definizione, una dimostrazione di due righe e un controesempio: è la domanda teorica della Parte 2 di molti temi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li><b>Idea</b>: una legge è scindibile se interrompere l’operazione e reinvestire subito il montante non cambia il risultato finale. In formula, per le leggi che dipendono solo dalla durata:<div class="f">u(t<sub>1</sub> + t<sub>2</sub>) = u(t<sub>1</sub>)·u(t<sub>2</sub>) &nbsp;&nbsp; per ogni t<sub>1</sub>, t<sub>2</sub> ≥ 0</div></li><li><b>RIC</b>: u(t) = (1+i)<sup>t</sup>. Allora u(t<sub>1</sub>)·u(t<sub>2</sub>) = (1+i)<sup>t<sub>1</sub></sup>(1+i)<sup>t<sub>2</sub></sup> = (1+i)<sup>t<sub>1</sub>+t<sub>2</sub></sup> = u(t<sub>1</sub>+t<sub>2</sub>), per la proprietà delle potenze. Vale sempre: il RIC è scindibile.</li><li><b>RIS</b>: u(t) = 1 + i·t. u(t<sub>1</sub>)·u(t<sub>2</sub>) = (1 + i·t<sub>1</sub>)(1 + i·t<sub>2</sub>) = 1 + i(t<sub>1</sub>+t<sub>2</sub>) + i<sup>2</sup>t<sub>1</sub>t<sub>2</sub> &gt; u(t<sub>1</sub>+t<sub>2</sub>) se t<sub>1</sub>, t<sub>2</sub> &gt; 0. Non è scindibile: conviene interrompere e reinvestire.</li><li><b>Controesempio numerico</b>: 1000 € al 10% semplice per 2 anni danno 1200 €. Se dopo un anno ritiri 1100 € e li reinvesti per un altro anno ottieni 1100·1.1 = 1210 € &gt; 1200 €.</li><li>Collegamento utile: una legge è scindibile se e solo se la sua forza d’interesse è costante (nel RIC δ = ln(1+i)); nel RIS δ(t) = i/(1+i·t) decresce nel tempo.</li></ol>
+<div class="res"><b>Risultato.</b> Scindibile ⇔ u(t<sub>1</sub>+t<sub>2</sub>) = u(t<sub>1</sub>)u(t<sub>2</sub>). Il RIC la soddisfa per la proprietà delle potenze; il RIS no (1200 € contro 1210 € nel controesempio).</div><div class="warn"><b>Attenzione.</b> Scrivi sempre la relazione analitica: la domanda d’esame la chiede in modo esplicito.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="10"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es11">
+<div class="exh"><span class="num">11</span><h2>Forza di interesse</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>(a) Calcola la forza di interesse del RIC al tasso annuo del 5%.<br>(b) Una legge ha forza di interesse costante δ = 6% annuo. Qual è il tasso annuo di interesse?<br>(c) Calcola la forza di interesse del RIS al 5% dopo 2 anni.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il tasso «istantaneo» di crescita del montante: δ(t) = u′(t)/u(t).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) RIC: u(t) = (1+i)<sup>t</sup>, u′(t) = (1+i)<sup>t</sup>·ln(1+i), quindi δ = u′/u = ln(1+i) = ln 1.05 = <b>4.8790%</b>. È costante (non dipende da t) e un po’ minore di i.</li><li>(b) Se δ è costante la legge è il RIC con 1 + i = e<sup>δ</sup>: i = e<sup>0.06</sup> − 1 = <b>6.1837%</b>.</li><li>(c) RIS: u(t) = 1 + i·t, u′(t) = i, quindi δ(t) = i/(1 + i·t) = 0.05/(1 + 0.05·2) = 0.05/1.1 = <b>4.5455%</b>. Diminuisce col tempo: è un altro modo di vedere che il RIS non è scindibile.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 4.8790%; (b) 6.1837%; (c) 4.5455%.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="11"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es12">
+<div class="exh"><span class="num">12</span><h2>Tempo e tasso incogniti in regime composto</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>(a) In quanto tempo un capitale raddoppia in RIC al 5% annuo?<br>(b) Quale tasso annuo composto trasforma 15 000 € in 18 000 € in 4 anni?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Le formule inverse del montante composto: una volta incognito il tempo (serve il logaritmo), una volta il tasso (serve la radice).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Vogliamo (1.05)<sup>t</sup> = 2. Applichiamo il logaritmo a entrambi i membri: t·ln 1.05 = ln 2, quindi<div class="f">t = <span class="fr"><span>ln 2</span><span>ln 1.05</span></span> = <span class="fr"><span>0.693147</span><span>0.048790</span></span> = 14.2067 anni</div>cioè circa 14 anni e 2.5 mesi.</li><li>(b) 15 000·(1+i)<sup>4</sup> = 18 000 ⇒ (1+i)<sup>4</sup> = 1.20 ⇒ i = 1.20<sup>1/4</sup> − 1 = <b>4.6635%</b>.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 14.2067 anni; (b) 4.6635%.</div><div class="warn"><b>Attenzione.</b> Per il tempo usa il logaritmo (qualsiasi base, purché la stessa sopra e sotto). Per il tasso usa la radice n-esima: elevare a 1/n.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="12"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><span></span><a href="mf-2.html">Foglio 2 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

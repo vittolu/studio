@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Studio · sessione invernale</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/">Studio</a>
+    <nav class="tabs" aria-label="Sezioni">
+      <a href="#/" data-tab="oggi">Oggi</a>
+      <a href="#/piano" data-tab="piano">Piano</a>
+      <a href="#/esami" data-tab="esami">Esami</a>
+      <a href="#/fogli" data-tab="fogli">Esercizi</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="wrap" tabindex="-1"></main>
+<footer class="foot wrap">
+  <details id="backup">
+    <summary>I progressi sono salvati in questo browser. Per spostarli su un altro PC…</summary>
+    <div class="backup-in">
+      <p><b>1.</b> Su questo PC premi <em>Copia i progressi</em>. <b>2.</b> Mandati il testo (mail, WhatsApp…). <b>3.</b> Sull'altro PC incollalo qui sotto e premi <em>Carica</em>.</p>
+      <div class="row">
+        <button class="btn" id="bk-copy" type="button">Copia i progressi</button>
+        <span id="bk-msg" class="muted" role="status"></span>
+      </div>
+      <textarea id="bk-text" rows="3" placeholder="Incolla qui il testo copiato dall'altro PC"></textarea>
+      <div class="row"><button class="btn" id="bk-load" type="button">Carica (sostituisce i progressi di questo browser)</button></div>
+    </div>
+  </details>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

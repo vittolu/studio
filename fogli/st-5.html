@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="it" class="st" data-sheet="st5">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistica · Foglio 5: Stima puntuale e intervalli di confidenza</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Statistica · fogli di esercizi</a> · Foglio 5</div>
+<h1>Stima puntuale e intervalli di confidenza</h1>
+<p class="lede">Stimatori e loro proprietà, intervalli di confidenza per una media (σ nota, σ ignota con n grande, t di Student) e per una proporzione, numerosità campionaria, problemi «al contrario» come nei temi d’esame.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>Media, σ nota: x̄ ± z<sub>α/2</sub>σ/√n; σ ignota n grande: x̄ ± z<sub>α/2</sub>s/√n</li><li>Media, σ ignota, popolazione normale: x̄ ± t<sub>n−1; α/2</sub>·s/√n, con s<sup>2</sup> = Σ(x<sub>i</sub> − x̄)<sup>2</sup>/(n − 1)</li><li>Proporzione: p ± z<sub>α/2</sub>√(p(1 − p)/n)</li><li>Numerosità: n ≥ (z<sub>α/2</sub>σ/e)<sup>2</sup>; per π: n ≥ (z<sub>α/2</sub>/e)<sup>2</sup>·π(1−π), con π = 0.5 se ignoto</li><li>z<sub>α/2</sub>: 90% → 1.645; 95% → 1.96; 98% → 2.326; 99% → 2.576</li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Intervallo di confidenza per una proporzione</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Per stimare la percentuale di under 24 che non possiede uno smartphone si intervista un campione casuale semplice di 350 persone: 35 non ne hanno uno.<br>(a) Stima puntuale. (b) Intervallo di confidenza al 90%. (c) Se la proporzione campionaria fosse stata 0.5, l’intervallo sarebbe più largo o più stretto?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Stimare una proporzione e misurare l’incertezza della stima.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Stimatore della proporzione π: la proporzione campionaria P = X/n. Stima: p = 35/350 = <b>0.10</b> (10%).</li><li>(b) Per n grande P ≈ N(π; π(1 − π)/n). Non conoscendo π, nell’errore standard si usa la stima: √(p(1 − p)/n) = √(0.1·0.9/350) = 0.016036.</li><li>Livello 90% ⇒ α = 0.10 ⇒ si cerca z<sub>α/2</sub> = z<sub>0.05</sub> con Φ(z) = 0.95 ⇒ <b>1.645</b>.<div class="f">p ± z<sub>α/2</sub>·√(p(1−p)/n) = 0.10 ± 1.645·0.016036 = 0.10 ± 0.0264</div>IC = <b>[0.0736; 0.1264]</b>.</li><li>(c) L’ampiezza dipende da p(1 − p), che è massimo per p = 0.5 (0.25 contro 0.09). Con p = 0.5 l’errore standard sarebbe √(0.25/350) = 0.0267 e l’intervallo <b>più largo</b>.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 0.10; (b) [0.0736; 0.1264]; (c) più largo.</div><div class="warn"><b>Attenzione.</b> Al 90% si usa 1.645, al 95% 1.96, al 99% 2.576: z<sub>α/2</sub> lascia α/2 in <b>ciascuna</b> coda.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Intervallo per la media con campione grande</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Si vuole stimare la spesa annua media μ per l’acqua dei cittadini di un Comune. Su un campione casuale di 290 cittadini la spesa media è 170 € con scarto quadratico medio 23 €.<br>(a) Quali assunzioni servono? (b) Calcola l’intervallo di confidenza al 99%. (c) Si può concludere che la spesa media è inferiore a 170 €?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>L’intervallo per una media quando σ non è nota ma n è grande.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Campione casuale semplice (osservazioni indipendenti dalla stessa popolazione). La popolazione non deve essere necessariamente normale: con n = 290 la media campionaria è approssimativamente normale per il <b>teorema del limite centrale</b>, e σ si può sostituire con la sua stima s.</li><li>(b) Formula: x̄ ± z<sub>α/2</sub>·s/√n con z<sub>0.005</sub> = 2.576 (99%).<div class="f">170 ± 2.576·<span class="fr"><span>23</span><span>√290</span></span> = 170 ± 2.576·1.3506 = 170 ± 3.4792</div>IC = <b>[166.52; 173.48]</b> €.</li><li>(c) No. 170 è la stima puntuale, il centro dell’intervallo: i valori plausibili di μ vanno da circa 166.5 a 173.5, quindi μ potrebbe essere sopra o sotto 170. Il campione non dà evidenza di una spesa inferiore.</li></ol>
+<div class="res"><b>Risultato.</b> IC 99% = [166.52; 173.48] €; non si può concludere che μ &lt; 170.</div><div class="warn"><b>Attenzione.</b> Con n piccolo e σ ignota si userebbe la t di Student con n − 1 gradi di libertà e la popolazione dovrebbe essere normale (esercizio 4).</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Intervallo per la media con varianza nota</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>X ~ N(μ; σ<sup>2</sup> = 16). Un campione di 16 osservazioni ha media 60. Calcola l’intervallo di confidenza al 95% per μ e la sua ampiezza.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il caso più semplice: popolazione normale con σ nota.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Con popolazione normale e σ nota, X̄ ~ N(μ; σ<sup>2</sup>/n) esattamente, per qualsiasi n. σ = √16 = 4; errore standard σ/√n = 4/√16 = 1.</li><li>95% ⇒ z<sub>0.025</sub> = 1.96. IC = 60 ± 1.96·1 = <b>[58.04; 61.96]</b>.</li><li>Ampiezza = 2·1.96·1 = <b>3.92</b>. La metà dell’ampiezza (1.96) è l’<b>errore di stima</b> (precisione).</li></ol>
+<div class="res"><b>Risultato.</b> IC = [58.04; 61.96], ampiezza 3.92.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Intervallo con la t di Student (campione piccolo)</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Il tempo (minuti) per servire un cliente, supposto normale, è stato misurato su 10 clienti: 12.1, 11.4, 13.0, 12.6, 11.8, 12.9, 12.2, 11.6, 12.4, 13.0. Calcola l’intervallo di confidenza al 95% per il tempo medio.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>La stima di μ quando σ è ignota e n è piccolo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Media: x̄ = 123.0/10 = 12.30.</li><li>Varianza campionaria <b>corretta</b> (si divide per n − 1): s<sup>2</sup> = Σ(x<sub>i</sub> − x̄)<sup>2</sup>/9 = 3.0400/9 = 0.3378; s = 0.5812.</li><li>σ ignota e n piccolo con popolazione normale ⇒ (X̄ − μ)/(S/√n) segue una t di Student con n − 1 = 9 gradi di libertà. Dalle tavole: t<sub>9; 0.025</sub> = <b>2.262</b> (più grande di 1.96: la t ha code più pesanti perché stimiamo anche σ).</li><li>IC = x̄ ± t·s/√n = 12.30 ± 2.262·0.5812/√10 = 12.30 ± 0.4157 = <b>[11.884; 12.716]</b>.</li></ol>
+<div class="res"><b>Risultato.</b> IC 95% = [11.884; 12.716] minuti.</div><div class="warn"><b>Attenzione.</b> Nella t serve s calcolato con n − 1, e i gradi di libertà sono n − 1 = 9, non 10.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Dall’intervallo alla numerosità del campione</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>X ~ N(μ; σ<sup>2</sup> = 25). Da un campione l’intervallo di confidenza al 95% per μ è risultato [49.02; 50.98].<br>(a) Stima puntuale di μ? (b) Numerosità del campione? (c) Come cambia l’ampiezza se n aumenta? (d) Quanti elementi servono perché l’ampiezza sia minore di 1?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Leggere l’intervallo «al contrario»: centro, semiampiezza e formula.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) L’intervallo è simmetrico attorno alla stima puntuale: x̄ = (49.02 + 50.98)/2 = <b>50</b>.</li><li>(b) Semiampiezza = (50.98 − 49.02)/2 = 0.98 = z<sub>0.025</sub>·σ/√n = 1.96·5/√n ⇒ √n = 1.96·5/0.98 = 10 ⇒ n = <b>100</b>.</li><li>(c) L’ampiezza è 2·1.96·σ/√n: se n aumenta, diminuisce (a parità di livello di confidenza).</li><li>(d) Ampiezza &lt; 1 ⇔ semiampiezza &lt; 0.5: 1.96·5/√n &lt; 0.5 ⇒ √n &gt; 19.6 ⇒ n &gt; 384.16 ⇒ n minimo = <b>385</b>.</li><li>Nel calcolo della numerosità si arrotonda <b>sempre per eccesso</b> (384 non basterebbe).</li></ol>
+<div class="res"><b>Risultato.</b> (a) 50; (b) n = 100; (c) diminuisce; (d) n = 385.</div><div class="warn"><b>Attenzione.</b> Distingui ampiezza (tutto l’intervallo) e semiampiezza o errore (metà): le domande d’esame usano entrambe.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es6">
+<div class="exh"><span class="num">6</span><h2>Numerosità per stimare una proporzione</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Si vuole stimare la quota di elettori favorevoli a una proposta con un errore di stima non superiore a 0.03, al 95%. Non si ha alcuna idea del valore di π. Quante persone intervistare?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Scegliere n prima di raccogliere i dati.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Errore = z<sub>α/2</sub>·√(π(1 − π)/n) ≤ 0.03 ⇒ n ≥ (z<sub>α/2</sub>/0.03)<sup>2</sup>·π(1 − π).</li><li>π è ignoto: ci si mette nel caso peggiore, π(1 − π) massimo, cioè π = 0.5 ⇒ π(1 − π) = 0.25. Così l’errore è garantito qualunque sia π.</li><li>n ≥ (1.96/0.03)<sup>2</sup>·0.25 = 4 268.44·0.25 = 1 067.11 ⇒ n = <b>1068</b>.</li></ol>
+<div class="res"><b>Risultato.</b> n = 1068.</div><div class="warn"><b>Attenzione.</b> Se il testo fornisce una stima preliminare di π (ad esempio 0.2), si usa quella al posto di 0.5 e serve un n più piccolo.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="6"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es7">
+<div class="exh"><span class="num">7</span><h2>Dall’intervallo per una proporzione al livello di confidenza</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Su un campione di n = 400 elementi, l’intervallo di confidenza per una proporzione π è [0.2076; 0.2924]. (a) Stima puntuale. (b) Livello di confidenza 1 − α. (c) Come cambia l’ampiezza se aumenta α?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Ricavare dall’intervallo la stima e il quantile z usato.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) p = (0.2076 + 0.2924)/2 = <b>0.25</b>.</li><li>(b) Semiampiezza = (0.2924 − 0.2076)/2 = 0.0424. Errore standard √(0.25·0.75/400) = 0.021651. Quindi z = 0.0424/0.021651 = 1.96.</li><li>Φ(1.96) = 0.975 ⇒ α/2 = 0.025 ⇒ α = 0.05 ⇒ 1 − α = <b>0.95</b> (95%).</li><li>(c) Aumentare α significa ridurre il livello di confidenza: z<sub>α/2</sub> diminuisce e l’intervallo si <b>restringe</b>. Più precisione, ma meno sicurezza di contenere π.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 0.25; (b) 1 − α = 0.95; (c) si restringe.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="7"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es8">
+<div class="exh"><span class="num">8</span><h2>Proprietà degli stimatori</h2><span class="lvl teoria">Teoria da esame</span></div>
+<div class="text"><p>Dato un campione casuale X<sub>1</sub>, …, X<sub>n</sub> da una popolazione con media μ e varianza σ<sup>2</sup>: (a) X̄ è uno stimatore corretto di μ? (b) Tra σ̂<sup>2</sup> = Σ(X<sub>i</sub> − X̄)<sup>2</sup>/n e S<sup>2</sup> = Σ(X<sub>i</sub> − X̄)<sup>2</sup>/(n − 1), quale è corretto per σ<sup>2</sup>? (c) Cosa vuol dire che uno stimatore è più efficiente di un altro?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Le definizioni di correttezza ed efficienza.</p>
+<h3>Passo per passo</h3><ol class="steps"><li><b>Corretto</b> (non distorto): il suo valore atteso è il parametro, E(T) = θ. In media «ci prende».</li><li>(a) E(X̄) = (1/n)·Σ E(X<sub>i</sub>) = (1/n)·n·μ = μ ⇒ sì, corretto. In più Var(X̄) = σ<sup>2</sup>/n → 0: la precisione cresce con n.</li><li>(b) S<sup>2</sup> (con n − 1) è corretto: E(S<sup>2</sup>) = σ<sup>2</sup>. σ̂<sup>2</sup> (con n) è distorto: E(σ̂<sup>2</sup>) = (n − 1)/n·σ<sup>2</sup> &lt; σ<sup>2</sup>, sottostima un po’; però la distorsione sparisce per n → ∞ (asintoticamente corretto).</li><li>(c) Tra due stimatori corretti è più efficiente quello con varianza minore: le sue stime sono più concentrate attorno al vero valore.</li></ol>
+<div class="res"><b>Risultato.</b> (a) Sì; (b) S<sup>2</sup>; (c) varianza minore a parità di correttezza.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="8"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><a href="st-4.html">← Foglio 4</a><a href="st-6.html">Foglio 6 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

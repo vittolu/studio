@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it" class="st" data-sheet="st1">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistica · Foglio 1: Descrittiva univariata</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Statistica · fogli di esercizi</a> · Foglio 1</div>
+<h1>Descrittiva univariata</h1>
+<p class="lede">Distribuzioni di frequenza e istogramma, media, mediana, moda, varianza e sue proprietà, coefficiente di variazione, eterogeneità di Gini, box plot, varianza within e between.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>Media: M(X) = Σx<sub>i</sub>n<sub>i</sub>/n; in classi si usano i valori centrali</li><li>Mediana in classi: Me = x<sub>inf</sub> + (0.5 − F<sub>prec</sub>)/f<sub>classe</sub>·ampiezza</li><li>Varianza: σ<sup>2</sup> = Σ(x<sub>i</sub> − M)<sup>2</sup>n<sub>i</sub>/n = M(X<sup>2</sup>) − M(X)<sup>2</sup>; CV = σ/M</li><li>Istogramma: altezza = densità = f<sub>i</sub>/ampiezza</li><li>Gini: E = 1 − Σf<sub>i</sub><sup>2</sup>; E<sub>max</sub> = (k − 1)/k</li><li>M(aX + b) = aM(X) + b; σ<sup>2</sup>(aX + b) = a<sup>2</sup>σ<sup>2</sup>(X)</li><li>σ<sup>2</sup> = within + between; box plot: limiti Q1 − 1.5(Q3 − Q1), Q3 + 1.5(Q3 − Q1)</li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Media, mediana, moda e varianza da dati grezzi</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Su 10 famiglie si rileva il numero di componenti: 2, 5, 3, 6, 4, 4, 1, 2, 2, 5. Calcola media, mediana, moda, varianza e scarto quadratico medio.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Gli indici di posizione e di variabilità di base.</p>
+<h3>Passo per passo</h3><ol class="steps"><li><b>Media</b>: somma dei valori diviso n. M(X) = 34/10 = <b>3.4</b>.</li><li><b>Mediana</b>: prima <b>ordina</b> i dati: 1, 2, 2, 2, 3, 4, 4, 5, 5, 6. Con n = 10 (pari) la mediana è la media dei due valori centrali, il 5° e il 6°: (3 + 4)/2 = <b>3.5</b>.</li><li><b>Moda</b>: il valore più frequente. Il 2 compare 3 volte ⇒ moda = <b>2</b>.</li><li><b>Varianza</b> (descrittiva, si divide per n): σ<sup>2</sup> = media dei quadrati degli scarti dalla media. È più comodo con la formula «media dei quadrati meno quadrato della media»:<div class="f">σ<sup>2</sup> = M(X<sup>2</sup>) − M(X)<sup>2</sup> = <span class="fr"><span>140</span><span>10</span></span> − 3.4<sup>2</sup> = 14.0 − 11.56 = 2.44</div></li><li><b>Scarto quadratico medio</b>: σ = √2.44 = <b>1.5620</b>, nella stessa unità dei dati (componenti).</li></ol>
+<div class="res"><b>Risultato.</b> M = 3.4; Me = 3.5; Mo = 2; σ<sup>2</sup> = 2.44; σ = 1.5620.</div><div class="warn"><b>Attenzione.</b> La mediana si calcola sui dati <b>ordinati</b>: sui dati nell’ordine originale verrebbe sbagliata.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Distribuzione in classi: grafico, media, mediana</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Il peso alla nascita (kg) di 100 neonati è raggruppato così: 2 ⊣ 3: 10 neonati; 3 ⊣ 4: 54; 4 ⊣ 5: 36.<br>(a) Come rappresenti graficamente la distribuzione?<br>(b) Calcola la media.<br>(c) Calcola la mediana.<br>(d) Calcola varianza e scarto quadratico medio.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Gli indici di una variabile continua raggruppata in classi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Prepara sempre la tabella di lavoro: frequenza relativa f = n<sub>i</sub>/n, cumulata F, ampiezza della classe, <b>densità</b> = f/ampiezza, valore centrale.<div class="tw"><table class=""><thead><tr><th>classe</th><th>n<sub>i</sub></th><th>f<sub>i</sub></th><th>F<sub>i</sub></th><th>ampiezza</th><th>densità</th><th>centro</th></tr></thead><tbody><tr><td>2 ⊣ 3</td><td>10</td><td>0.10</td><td>0.10</td><td>1</td><td>0.10</td><td>2.5</td></tr><tr><td>3 ⊣ 4</td><td>54</td><td>0.54</td><td>0.64</td><td>1</td><td>0.54</td><td>3.5</td></tr><tr><td>4 ⊣ 5</td><td>36</td><td>0.36</td><td>1.00</td><td>1</td><td>0.36</td><td>4.5</td></tr></tbody></table></div></li><li>(a) <b>Istogramma</b>: rettangoli adiacenti con base la classe e altezza la <b>densità</b>, così che l’<b>area</b> di ogni rettangolo sia la frequenza relativa. Qui le classi hanno tutte ampiezza 1, quindi altezza = frequenza relativa; con classi di ampiezza diversa usare la densità è obbligatorio (esercizio 3).</li><li>(b) <b>Media</b> con i valori centrali (ipotesi: dentro ogni classe le unità sono concentrate al centro): M(X) = 2.5·0.10 + 3.5·0.54 + 4.5·0.36 = <b>3.76 kg</b>.</li><li>(c) <b>Mediana</b>: la classe mediana è la prima in cui la cumulata supera 0.5: è 3 ⊣ 4 (F passa da 0.10 a 0.64). Interpolazione lineare dentro la classe:<div class="f">Me = x<sub>inf</sub> + <span class="fr"><span>0.5 − F<sub>prec</sub></span><span>f<sub>classe</sub></span></span>·ampiezza = 3 + <span class="fr"><span>0.5 − 0.10</span><span>0.54</span></span>·1 = 3.7407 kg</div></li><li>(d) Varianza: σ<sup>2</sup> = Σ f<sub>i</sub>(c<sub>i</sub> − M)<sup>2</sup> = 0.10·(2.5 − 3.76)<sup>2</sup> + 0.54·(3.5 − 3.76)<sup>2</sup> + 0.36·(4.5 − 3.76)<sup>2</sup> = <b>0.3924</b>; σ = <b>0.6264 kg</b>.</li></ol>
+<div class="res"><b>Risultato.</b> M = 3.76 kg; Me = 3.7407 kg; σ<sup>2</sup> = 0.3924; σ = 0.6264 kg.</div><div class="warn"><b>Attenzione.</b> Nell’istogramma sull’asse verticale va la densità, non la frequenza: con classi di ampiezza diversa la frequenza darebbe un grafico sbagliato.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Classi di ampiezza diversa e confronto di variabilità</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Il peso (kg) delle 100 madri dei neonati dell’esercizio 2: 40 ⊣ 50: 43; 50 ⊣ 65: 46; 65 ⊣ 80: 11.<br>(a) Calcola le densità per l’istogramma.<br>(b) Calcola la media.<br>(c) La variabilità del peso dei neonati è minore di quella del peso delle madri? Motiva.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Le densità con classi diverse e il confronto della variabilità tra fenomeni con medie molto diverse.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Le classi hanno ampiezze 10, 15, 15: la densità (f/ampiezza) cambia il confronto rispetto alle sole frequenze.<div class="tw"><table class=""><thead><tr><th>classe</th><th>n<sub>j</sub></th><th>f<sub>j</sub></th><th>ampiezza</th><th>densità</th><th>centro</th></tr></thead><tbody><tr><td>40 ⊣ 50</td><td>43</td><td>0.43</td><td>10</td><td>0.0430</td><td>45.0</td></tr><tr><td>50 ⊣ 65</td><td>46</td><td>0.46</td><td>15</td><td>0.0307</td><td>57.5</td></tr><tr><td>65 ⊣ 80</td><td>11</td><td>0.11</td><td>15</td><td>0.0073</td><td>72.5</td></tr></tbody></table></div>La classe 50 ⊣ 65 ha più unità della prima, ma una densità più bassa: le sue unità sono «spalmate» su un intervallo più largo.</li><li>(b) M(Y) = 45·0.43 + 57.5·0.46 + 72.5·0.11 = <b>53.775 kg</b>.</li><li>(c) Varianze: σ<sup>2</sup>(X) = 0.3924 (neonati), σ<sup>2</sup>(Y) = 78.0619 (madri). Ma confrontarle direttamente è scorretto: le due variabili hanno ordini di grandezza diversissimi (media 3.76 contro 53.8). Serve un indice <b>relativo</b>, il coefficiente di variazione CV = σ/M.</li><li>CV(X) = 0.6264/3.76 = <b>0.1666</b>; CV(Y) = 8.8353/53.775 = <b>0.1643</b>.</li></ol>
+<div class="res"><b>Risultato.</b> M(Y) = 53.775 kg. CV neonati 0.1666 &gt; CV madri 0.1643: la variabilità relativa dei neonati è maggiore.</div><div class="warn"><b>Attenzione.</b> Per confrontare la variabilità di fenomeni con medie diverse (o unità diverse) usa il CV, non la varianza.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Eterogeneità di una variabile qualitativa (indice di Gini)</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>(a) Su 100 clienti il canale d’acquisto è: negozio 10, telefono 30, online 60. Calcola l’indice di eterogeneità di Gini e la sua versione normalizzata.<br>(b) Quale insieme di osservazioni è coerente con E<sub>max</sub>(X) = 0.6667? (i) {a, b, c, c, d, e}, perché X assume 5 modalità; (ii) {a, a, b, c}, perché X assume 3 modalità; (iii) nessuna delle altre.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Una misura di variabilità per caratteri qualitativi: quanto le unità sono distribuite tra le modalità.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Indice di Gini: E = 1 − Σ f<sub>i</sub><sup>2</sup>. Vale 0 se tutte le unità hanno la stessa modalità (massima omogeneità) ed è massimo quando le k modalità hanno la stessa frequenza 1/k.</li><li>(a) E = 1 − (0.10<sup>2</sup> + 0.30<sup>2</sup> + 0.60<sup>2</sup>) = 1 − (0.01 + 0.09 + 0.36) = <b>0.54</b>.</li><li>Il massimo con k modalità è E<sub>max</sub> = (k − 1)/k = 2/3 = 0.6667. Normalizzato: E/E<sub>max</sub> = 0.54/0.6667 = <b>0.81</b> (tra 0 e 1: qui c’è parecchia eterogeneità).</li><li>(b) E<sub>max</sub> dipende <b>solo</b> dal numero di modalità: (k − 1)/k = 0.6667 ⇒ k = 3. L’insieme {a, a, b, c} ha 3 modalità distinte (a, b, c): risposta (ii). Il primo ne ha 5 (E<sub>max</sub> = 0.8).</li></ol>
+<div class="res"><b>Risultato.</b> (a) E = 0.54, normalizzato 0.81; (b) risposta (ii).</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Proprietà di media e varianza</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>La temperatura media di un mese è 15 °C con scarto quadratico medio 4 °C. Calcola media, varianza e scarto quadratico medio in gradi Fahrenheit (F = 1.8·C + 32). Poi: se a tutti gli stipendi di un’azienda si aggiungono 100 €, cosa succede a media e varianza?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Come cambiano media e varianza con una trasformazione lineare Y = a·X + b.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Proprietà: M(aX + b) = a·M(X) + b; σ<sup>2</sup>(aX + b) = a<sup>2</sup>·σ<sup>2</sup>(X); σ(aX + b) = |a|·σ(X). La costante b sposta tutti i dati, quindi sposta la media ma <b>non cambia la variabilità</b>.</li><li>Media: 1.8·15 + 32 = <b>59 °F</b>.</li><li>Varianza: 1.8<sup>2</sup>·4<sup>2</sup> = 3.24·16 = <b>51.84</b>; scarto quadratico medio 1.8·4 = <b>7.2 °F</b>.</li><li>Stipendi + 100 €: la media aumenta di 100 €, varianza e scarto quadratico medio restano identici.</li></ol>
+<div class="res"><b>Risultato.</b> 59 °F, varianza 51.84, σ = 7.2 °F. Stipendi: media +100, varianza invariata.</div><div class="warn"><b>Attenzione.</b> La varianza si moltiplica per a<sup>2</sup>, non per a: un errore molto comune.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es6">
+<div class="exh"><span class="num">6</span><h2>Box plot e valori anomali</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Tempi di attesa (minuti) di 12 clienti, già ordinati: 12, 15, 17, 18, 20, 21, 22, 24, 25, 27, 29, 48. Calcola i quartili, la differenza interquartile e disegna il box plot, segnalando eventuali valori anomali.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il box plot: un riassunto grafico di posizione, variabilità, asimmetria e outlier.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Con n = 12 i quartili dividono i dati in 4 gruppi da 3. Q1 sta tra il 3° e il 4° valore: (17 + 18)/2 = <b>17.5</b>. Mediana tra il 6° e il 7°: (21 + 22)/2 = <b>21.5</b>. Q3 tra il 9° e il 10°: (25 + 27)/2 = <b>26.0</b>.</li><li>Differenza interquartile: Q3 − Q1 = 26.0 − 17.5 = <b>8.5</b>. Dentro la scatola cade il 50% centrale delle unità.</li><li>Limiti per i valori anomali (come nelle slide): Q1 − 1.5·(Q3 − Q1) = 4.75 e Q3 + 1.5·(Q3 − Q1) = 38.75. Il valore 48 supera 38.75 ⇒ è un <b>outlier</b>: si disegna come punto isolato.</li><li>Disegno: scatola da 17.5 a 26.0 con la linea della mediana a 21.5; baffo inferiore fino a 12 (il minimo, dentro i limiti); baffo superiore fino a 29 (il valore più grande non anomalo); punto isolato a 48.</li><li>Lettura: la mediana è a metà scatola, ma il baffo superiore è più lungo e c’è un outlier alto ⇒ leggera asimmetria a destra.</li></ol>
+<div class="res"><b>Risultato.</b> Q1 = 17.5, Me = 21.5, Q3 = 26.0, IQR = 8.5; 48 è un valore anomalo.</div><div class="warn"><b>Attenzione.</b> Per i quartili esistono più convenzioni: usa quella vista a lezione. All’esame ti chiedono soprattutto di leggere o disegnare il grafico.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="6"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es7">
+<div class="exh"><span class="num">7</span><h2>Media generale e scomposizione della varianza</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>In un’azienda ci sono 40 uomini con stipendio medio 1800 € e scarto quadratico medio 300 €, e 60 donne con media 1600 € e scarto quadratico medio 200 €. Calcola la media generale e la varianza totale degli stipendi, scomponendola in varianza within e between.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>La varianza di un collettivo diviso in gruppi = media delle varianze dei gruppi + varianza delle medie dei gruppi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Media generale (media delle medie pesata con le numerosità): M = (40·1800 + 60·1600)/100 = <b>1 680 €</b>.</li><li><b>Varianza within</b> (dentro i gruppi): media delle varianze, pesata: W = (40·300<sup>2</sup> + 60·200<sup>2</sup>)/100 = (40·90 000 + 60·40 000)/100 = <b>60 000</b>.</li><li><b>Varianza between</b> (tra i gruppi): varianza delle medie dei gruppi attorno alla media generale: B = [40·(1800 − 1 680)<sup>2</sup> + 60·(1600 − 1 680)<sup>2</sup>]/100 = <b>9 600</b>.</li><li>Varianza totale: σ<sup>2</sup> = W + B = 60 000 + 9 600 = <b>69 600</b>; σ = 263.82 €.</li><li>Interpretazione: la quota B/σ<sup>2</sup> = 0.1379 della variabilità è spiegata dal genere (è il rapporto di correlazione η<sup>2</sup> che ritroverai nel foglio 2).</li></ol>
+<div class="res"><b>Risultato.</b> M = 1 680 €; W = 60 000; B = 9 600; σ<sup>2</sup> = 69 600.</div><div class="warn"><b>Attenzione.</b> Nella within entrano le varianze dei gruppi (300<sup>2</sup>, non 300): ti danno gli scarti quadratici medi, vanno elevati al quadrato.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="7"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><span></span><a href="st-2.html">Foglio 2 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

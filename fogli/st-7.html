@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it" class="st" data-sheet="st7">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistica · Foglio 7: Covarianza, correlazione e regressione</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Statistica · fogli di esercizi</a> · Foglio 7</div>
+<h1>Covarianza, correlazione e regressione</h1>
+<p class="lede">Covarianza e correlazione, stima dei minimi quadrati, interpretazione dei coefficienti, R<sup>2</sup>, residui, intervalli e test sui coefficienti, output della regressione da completare come nei temi d’esame.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>cov(X, Y) = M(XY) − M(X)M(Y) = S<sub>XY</sub>/n; r = cov/(σ<sub>X</sub>σ<sub>Y</sub>) = S<sub>XY</sub>/√(SSX·SSY)</li><li>β̂<sub>1</sub> = S<sub>XY</sub>/SSX = cov/var(X); β̂<sub>0</sub> = M(Y) − β̂<sub>1</sub>M(X)</li><li>SSY = SS<sub>reg</sub> + RSS; R<sup>2</sup> = SS<sub>reg</sub>/SSY = 1 − RSS/SSY = r<sup>2</sup></li><li>s<sup>2</sup> = RSS/(n − 2); SE(β̂<sub>1</sub>) = s/√SSX; SE(β̂<sub>0</sub>) = s√(1/n + M(X)<sup>2</sup>/SSX)</li><li>IC: β̂ ± t<sub>n−2; α/2</sub>·SE; test β = 0: t = β̂/SE; F = t<sup>2</sup></li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Retta di regressione dai dati</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Spesa in pubblicità X (migliaia di €) e vendite Y (migliaia di pezzi) in 5 mesi: (1; 3), (2; 5), (3; 4), (4; 7), (5; 8). Calcola covarianza, coefficiente di correlazione, retta di regressione dei minimi quadrati e R<sup>2</sup>. Interpreta le stime.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Stimare β<sub>0</sub> e β<sub>1</sub> del modello Y = β<sub>0</sub> + β<sub>1</sub>X + ε e valutare la bontà di adattamento.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Medie: M(X) = 15/5 = 3; M(Y) = 27/5 = 5.4. Tabella degli scarti:<div class="tw"><table class=""><thead><tr><th>x</th><th>y</th><th>x − M(X)</th><th>y − M(Y)</th><th>prodotto</th><th>(x − M(X))<sup>2</sup></th><th>(y − M(Y))<sup>2</sup></th></tr></thead><tbody><tr><td>1</td><td>3</td><td>−2</td><td>−2.4</td><td>4.8</td><td>4</td><td>5.76</td></tr><tr><td>2</td><td>5</td><td>−1</td><td>−0.4</td><td>0.4</td><td>1</td><td>0.16</td></tr><tr><td>3</td><td>4</td><td>0</td><td>−1.4</td><td>0.0</td><td>0</td><td>1.96</td></tr><tr><td>4</td><td>7</td><td>1</td><td>1.6</td><td>1.6</td><td>1</td><td>2.56</td></tr><tr><td>5</td><td>8</td><td>2</td><td>2.6</td><td>5.2</td><td>4</td><td>6.76</td></tr></tbody></table></div>Somme: S<sub>XY</sub> = 12.0; SSX = 10; SSY = 17.2.</li><li>Covarianza: cov(X, Y) = S<sub>XY</sub>/n = 12.0/5 = 2.40 (positiva: X e Y crescono insieme).</li><li>Correlazione: r = S<sub>XY</sub>/√(SSX·SSY) = 12.0/√(10·17.2) = <b>0.9150</b>: legame lineare positivo forte.</li><li>Minimi quadrati: β̂<sub>1</sub> = S<sub>XY</sub>/SSX = 12.0/10 = <b>1.20</b>; β̂<sub>0</sub> = M(Y) − β̂<sub>1</sub>M(X) = 5.4 − 1.20·3 = <b>1.80</b>. Retta: ŷ = 1.80 + 1.20x.</li><li>Interpretazione: β̂<sub>1</sub> = 1.20 ⇒ ogni mille euro di pubblicità in più, le vendite aumentano in media di 1 200 pezzi. β̂<sub>0</sub> = 1.80 ⇒ vendite attese con pubblicità nulla (1 800 pezzi); ha senso solo se X = 0 è vicino ai dati osservati.</li><li>R<sup>2</sup> = r<sup>2</sup> = <b>0.8372</b>: la retta spiega l’83.7% della variabilità delle vendite. Controllo con i residui: RSS = Σ(y − ŷ)<sup>2</sup> = 2.80 e R<sup>2</sup> = 1 − RSS/SSY = 1 − 2.80/17.2 = 0.8372.</li></ol>
+<div class="res"><b>Risultato.</b> ŷ = 1.80 + 1.20x; r = 0.9150; R<sup>2</sup> = 0.8372.</div><div class="warn"><b>Attenzione.</b> La retta passa sempre per il punto (M(X), M(Y)) e i residui sommano a 0: due controlli gratis.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Completare l’output di una regressione</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Su n giardini si studia il consumo d’acqua Y (litri) in funzione della superficie X (m<sup>2</sup>). Sintesi: M(X) = 50, M(Y) = 120, M(XY) = 6 360, SSX = 6000, SSY = 22 240. Output della stima:</p><div class="tw"><table class=""><thead><tr><th></th><th>Estimate</th><th>Std. Error</th><th>t value</th></tr></thead><tbody><tr><td>(Intercept)</td><td>NA</td><td>6.708</td><td>NA</td></tr><tr><td>x</td><td>NA</td><td>NA</td><td>13.943</td></tr></tbody></table></div><p>Residual standard error: 10 on 28 degrees of freedom; Multiple R-squared: NA; F-statistic: NA on 1 and 28 DF.</p><p>(a) Calcola β̂<sub>1</sub> e β̂<sub>0</sub> e interpretali. (b) Quanto è grande il campione? (c) Completa le celle NA (errore standard e t di β̂<sub>1</sub>, t di β̂<sub>0</sub>, R<sup>2</sup>, F).</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Ricostruire i pezzi mancanti dell’output con le relazioni tra le grandezze.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Covarianza: M(XY) − M(X)M(Y) = 6 360 − 50·120 = 360. Varianza di X: SSX/n. Serve n: lo trovo al punto (b), ma posso anche usare direttamente β̂<sub>1</sub> = cov/var = (M(XY) − M(X)M(Y))·n/SSX.</li><li>(b) I gradi di libertà dei residui sono n − 2 = 28 ⇒ <b>n = 30</b>.</li><li>Quindi β̂<sub>1</sub> = 360·30/6000 = <b>1.80</b>: ogni m<sup>2</sup> in più, il consumo medio aumenta di 1.80 litri. β̂<sub>0</sub> = M(Y) − β̂<sub>1</sub>M(X) = 120 − 1.80·50 = <b>30</b>: consumo atteso per superficie nulla (estrapolazione, da prendere con cautela).</li><li>(c) Errore standard di β̂<sub>1</sub>: s/√SSX = 10/√6000 = <b>0.1291</b> (s è il «residual standard error», la stima di σ). Il t di β̂<sub>1</sub> è dato: 1.80/0.1291 = 13.943, torna.</li><li>t di β̂<sub>0</sub> = stima/errore standard = 30/6.708 = <b>4.472</b>.</li><li>R<sup>2</sup>: la devianza spiegata è SS<sub>reg</sub> = β̂<sub>1</sub><sup>2</sup>·SSX = 1.80<sup>2</sup>·6000 = 19 440; RSS = s<sup>2</sup>(n − 2) = 100·28 = 2 800. R<sup>2</sup> = SS<sub>reg</sub>/SSY = 19 440/22 240 = <b>0.8741</b>.</li><li>F: nella regressione semplice F = t<sup>2</sup> di β̂<sub>1</sub> = 13.943<sup>2</sup> = <b>194.40</b>, con 1 e 28 gradi di libertà.</li></ol>
+<div class="res"><b>Risultato.</b> β̂<sub>1</sub> = 1.80, β̂<sub>0</sub> = 30, n = 30, SE(β̂<sub>1</sub>) = 0.1291, t(β̂<sub>0</sub>) = 4.472, R<sup>2</sup> = 0.8741, F = 194.40.</div><div class="warn"><b>Attenzione.</b> Gli errori standard hanno sempre la forma s·(qualcosa): se ti manca s, si ricava da RSS o dall’errore standard di un altro coefficiente.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Intervalli di confidenza e test sui coefficienti</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Con i risultati dell’esercizio 2: (a) intervallo di confidenza al 95% per β<sub>1</sub>; (b) β<sub>1</sub> è significativamente diverso da zero al 5%? (c) intervallo al 99% per β<sub>0</sub>: il coefficiente è significativo?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>L’inferenza sui coefficienti con la t di Student a n − 2 gradi di libertà.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Quantili: n − 2 = 28 gradi di libertà; t<sub>28; 0.025</sub> = 2.048 (95%), t<sub>28; 0.005</sub> = 2.763 (99%).</li><li>(a) β̂<sub>1</sub> ± t·SE = 1.80 ± 2.048·0.1291 = 1.80 ± 0.2644 ⇒ <b>[1.5356; 2.0644]</b>.</li><li>(b) Test H<sub>0</sub>: β<sub>1</sub> = 0 contro H<sub>1</sub>: β<sub>1</sub> ≠ 0. t = β̂<sub>1</sub>/SE = 13.943, e |13.943| &gt; 2.048 ⇒ rifiuto: X ha un effetto significativo su Y. Allo stesso risultato si arriva notando che 0 non sta nell’intervallo del punto (a).</li><li>(c) β̂<sub>0</sub> ± 2.763·6.708 = 30 ± 18.535 ⇒ <b>[11.465; 48.535]</b>. Lo 0 è fuori ⇒ β<sub>0</sub> è significativamente diverso da zero all’1%.</li></ol>
+<div class="res"><b>Risultato.</b> (a) [1.5356; 2.0644]; (b) sì; (c) [11.465; 48.535].</div><div class="warn"><b>Attenzione.</b> I gradi di libertà nella regressione semplice sono n − 2 (due parametri stimati), non n − 1.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Valore previsto e residuo</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Con la retta dell’esercizio 2 (ŷ = 30 + 1.80x): un giardino di 62 m<sup>2</sup> ha consumato 150 litri. Calcola il valore previsto e il residuo. Come interpreti il segno?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>La differenza tra il valore osservato e quello previsto dalla retta.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Valore previsto: ŷ = 30 + 1.80·62 = <b>141.6</b> litri.</li><li>Residuo: e = y − ŷ = 150 − 141.6 = <b>8.4</b>.</li><li>Il residuo è positivo: il giardino ha consumato più di quanto previsto per la sua superficie (il punto sta sopra la retta). Il residuo è la stima dell’errore ε per quell’osservazione.</li></ol>
+<div class="res"><b>Risultato.</b> ŷ = 141.6; e = 8.4.</div><div class="warn"><b>Attenzione.</b> Residuo = osservato − previsto, in quest’ordine.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Proprietà da ricordare sulla regressione</h2><span class="lvl teoria">Teoria da esame</span></div>
+<div class="text"><p>Vero o falso? (a) R<sup>2</sup> = r<sup>2</sup> nella regressione lineare semplice. (b) Se r = 0 non c’è alcuna relazione tra X e Y. (c) La retta dei minimi quadrati passa per (M(X), M(Y)). (d) Il segno di β̂<sub>1</sub> è uguale al segno della covarianza. (e) R<sup>2</sup> = 0.9 dimostra che X causa Y.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Le proprietà che servono per i quesiti a scelta multipla della seconda parte.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) <b>Vero</b>: nella regressione semplice R<sup>2</sup> = SS<sub>reg</sub>/SSY coincide con il quadrato del coefficiente di correlazione.</li><li>(b) <b>Falso</b>: r misura solo il legame <b>lineare</b>. Y = X<sup>2</sup> con X simmetrica attorno a 0 ha r = 0 ma dipendenza perfetta.</li><li>(c) <b>Vero</b>: segue da β̂<sub>0</sub> = M(Y) − β̂<sub>1</sub>M(X).</li><li>(d) <b>Vero</b>: β̂<sub>1</sub> = cov(X, Y)/var(X) e la varianza è positiva.</li><li>(e) <b>Falso</b>: R<sup>2</sup> misura quanto bene la retta descrive i dati, non un rapporto di causa-effetto.</li></ol>
+<div class="res"><b>Risultato.</b> Vero: a, c, d. Falso: b, e.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><a href="st-6.html">← Foglio 6</a><span></span></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

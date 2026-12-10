@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it" class="st" data-sheet="st6">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Statistica · Foglio 6: Verifica di ipotesi</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Statistica · fogli di esercizi</a> · Foglio 6</div>
+<h1>Verifica di ipotesi</h1>
+<p class="lede">Ipotesi nulla e alternativa, test bilaterali e unilaterali sulla media (z e t) e su una proporzione, p-value, errori di I e II tipo, legame tra intervalli di confidenza e test.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>Media, σ nota: z = (x̄ − μ<sub>0</sub>)/(σ/√n); σ ignota: t = (x̄ − μ<sub>0</sub>)/(s/√n) con n − 1 gradi di libertà</li><li>Proporzione: z = (p − π<sub>0</sub>)/√(π<sub>0</sub>(1 − π<sub>0</sub>)/n)</li><li>Bilaterale: rifiuto se |z| &gt; z<sub>α/2</sub>; unilaterale destro: z &gt; z<sub>α</sub>; sinistro: z &lt; −z<sub>α</sub></li><li>p-value bilaterale = 2·P(Z &gt; |z|); rifiuto se p-value ≤ α</li><li>μ<sub>0</sub> fuori dall’IC al livello 1 − α ⇔ rifiuto H<sub>0</sub>: μ = μ<sub>0</sub> nel test bilaterale al livello α</li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Test bilaterale sulla media con σ nota</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Una macchina riempie confezioni da 500 g; il peso è normale con σ = 10 g. Su 25 confezioni il peso medio è 496 g. Al livello α = 5%, la macchina è tarata male?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il procedimento completo di un test: ipotesi, statistica test, regione di rifiuto, decisione, p-value.</p>
+<h3>Passo per passo</h3><ol class="steps"><li><b>1. Ipotesi.</b> «Tarata bene» è l’ipotesi nulla: H<sub>0</sub>: μ = 500. «Tarata male» può voler dire troppo o troppo poco: H<sub>1</sub>: μ ≠ 500 (<b>bilaterale</b>).</li><li><b>2. Statistica test.</b> Sotto H<sub>0</sub>, con σ nota e popolazione normale: Z = (X̄ − μ<sub>0</sub>)/(σ/√n) ~ N(0; 1).<div class="f">z = <span class="fr"><span>496 − 500</span><span>10/√25</span></span> = <span class="fr"><span>−4</span><span>2</span></span> = −2</div></li><li><b>3. Regione di rifiuto</b> al 5% bilaterale: |z| &gt; z<sub>0.025</sub> = 1.96 (2.5% in ogni coda).</li><li><b>4. Decisione.</b> |−2| = 2 &gt; 1.96 ⇒ <b>rifiuto H<sub>0</sub></b>: al 5% c’è evidenza che la macchina non sia tarata a 500 g.</li><li><b>5. p-value</b>: probabilità, se H<sub>0</sub> è vera, di osservare un valore almeno così estremo. Bilaterale: 2·P(Z &gt; 2) = 2·(1 − 0.9772) = <b>0.0455</b>. È minore di 0.05 ⇒ rifiuto (stessa decisione); all’1% invece non rifiuterei (0.0455 &gt; 0.01).</li></ol>
+<div class="res"><b>Risultato.</b> z = −2, rifiuto H<sub>0</sub> al 5%; p-value = 0.0455.</div><div class="warn"><b>Attenzione.</b> Nel test bilaterale il p-value è il <b>doppio</b> della coda: dimenticare il 2 è un errore frequentissimo.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Test unilaterale con la t di Student</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Un’azienda dichiara che un nuovo processo aumenta la produzione oraria media, che finora era 50 pezzi. Su 16 ore osservate (produzione supposta normale) la media è 52.5 e s = 4. Verifica la dichiarazione al 5% e indica tra quali valori sta il p-value.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Un test unilaterale destro con σ ignota.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Ipotesi: la dichiarazione da dimostrare va in H<sub>1</sub>. H<sub>0</sub>: μ = 50 (o μ ≤ 50) contro H<sub>1</sub>: μ &gt; 50: <b>unilaterale destro</b>.</li><li>σ ignota, n piccolo, popolazione normale ⇒ T = (X̄ − μ<sub>0</sub>)/(S/√n) ~ t<sub>n−1</sub> = t<sub>15</sub>. t = (52.5 − 50)/(4/√16) = 2.5/1 = <b>2.5</b>.</li><li>Regione di rifiuto (5%, tutta a destra): t &gt; t<sub>15; 0.05</sub> = 1.753.</li><li>2.5 &gt; 1.753 ⇒ <b>rifiuto H<sub>0</sub></b>: c’è evidenza che la produzione media sia aumentata.</li><li>p-value = P(T<sub>15</sub> &gt; 2.5). Dalle tavole t<sub>15; 0.025</sub> = 2.131 e t<sub>15; 0.01</sub> = 2.602: 2.5 sta in mezzo ⇒ <b>0.01 &lt; p-value &lt; 0.025</b>. Rifiuto al 5% e al 2.5%, non all’1%.</li></ol>
+<div class="res"><b>Risultato.</b> t = 2.5 &gt; 1.753: rifiuto H<sub>0</sub>; 0.01 &lt; p-value &lt; 0.025.</div><div class="warn"><b>Attenzione.</b> Con le tavole della t il p-value si dà come intervallo tra due livelli: è quello che ti chiedono.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Test su una proporzione: c’è una maggioranza?</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Su 500 cittadini intervistati, 280 si dicono disposti a pagare più tasse per l’ambiente. Al livello del 5%, si può concludere che la maggioranza della popolazione è disposta a farlo?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Un test unilaterale su una proporzione.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>«Maggioranza» ⇔ π &gt; 0.5. Da dimostrare ⇒ in H<sub>1</sub>. H<sub>0</sub>: π = 0.5 contro H<sub>1</sub>: π &gt; 0.5.</li><li>Proporzione campionaria p = 280/500 = 0.56.</li><li>Sotto H<sub>0</sub> l’errore standard si calcola con il valore <b>ipotizzato</b> π<sub>0</sub> = 0.5: √(0.5·0.5/500) = 0.022361.<div class="f">z = <span class="fr"><span>0.56 − 0.5</span><span>0.022361</span></span> = 2.68</div></li><li>Unilaterale destro al 5%: rifiuto se z &gt; 1.645. 2.68 &gt; 1.645 ⇒ <b>rifiuto H<sub>0</sub></b>.</li><li>p-value = P(Z &gt; 2.68) = 1 − 0.9963 = <b>0.0037</b>: evidenza molto forte.</li></ol>
+<div class="res"><b>Risultato.</b> z = 2.68, p-value = 0.0037: la maggioranza è disposta a pagare.</div><div class="warn"><b>Attenzione.</b> Nel test l’errore standard usa π<sub>0</sub>; nell’intervallo di confidenza usa p. È una differenza che all’esame viene controllata.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Leggere il p-value</h2><span class="lvl teoria">Teoria da esame</span></div>
+<div class="text"><p>Un test ha p-value = 0.03. (a) Cosa vuol dire? (b) Cosa decidi con α = 10%, 5%, 1%? (c) Vero o falso: «c’è il 3% di probabilità che H<sub>0</sub> sia vera».</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il significato preciso del p-value.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Il p-value è la probabilità, <b>se H<sub>0</sub> fosse vera</b>, di osservare un valore della statistica test almeno così lontano da H<sub>0</sub> come quello osservato. Piccolo p-value ⇒ il dato osservato sarebbe raro sotto H<sub>0</sub> ⇒ evidenza contro H<sub>0</sub>.</li><li>(b) Regola: rifiuto H<sub>0</sub> se p-value ≤ α. α = 10%: rifiuto. α = 5%: rifiuto. α = 1%: non rifiuto. Il p-value è il più piccolo α a cui rifiuteresti.</li><li>(c) <b>Falso</b>. Il p-value si calcola supponendo H<sub>0</sub> vera: è una probabilità sui dati, non su H<sub>0</sub>.</li><li>Collegati: α = probabilità di errore di I tipo (rifiutare H<sub>0</sub> quando è vera); errore di II tipo = non rifiutare H<sub>0</sub> quando è falsa. Riducendo α si riduce il I tipo ma aumenta il II.</li></ol>
+<div class="res"><b>Risultato.</b> Rifiuto al 10% e al 5%, non all’1%; la (c) è falsa.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Decidere con l’intervallo di confidenza</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Il contenuto dei vasetti di un laboratorio è normale con σ<sup>2</sup> = 4. Da un campione, l’intervallo di confidenza al 98% per il contenuto medio è [197.74; 198.26] grammi. Con un livello di confidenza del 98% si può concludere che il contenuto medio sia (a) diverso da 200? (b) superiore a 197.84?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il legame tra intervallo di confidenza e test bilaterale.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Regola: un IC al livello 1 − α contiene tutti i valori μ<sub>0</sub> che <b>non</b> verrebbero rifiutati da un test bilaterale al livello α. Se μ<sub>0</sub> è fuori dall’intervallo, H<sub>0</sub>: μ = μ<sub>0</sub> è rifiutata.</li><li>(a) 200 è fuori da [197.74; 198.26] ⇒ al 2% rifiuto μ = 200: <b>sì</b>, il contenuto medio è diverso da 200 (anzi, più basso).</li><li>(b) 197.84 è <b>dentro</b> l’intervallo: è un valore plausibile per μ. Non posso escludere μ = 197.84, quindi non posso concludere che μ sia superiore a 197.84: <b>no</b>.</li><li>Per concludere «μ &gt; k» servirebbe che tutto l’intervallo stesse sopra k, cioè k &lt; 197.74.</li></ol>
+<div class="res"><b>Risultato.</b> (a) Sì, 200 è fuori dall’intervallo; (b) no, 197.84 è dentro.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><a href="st-5.html">← Foglio 5</a><a href="st-7.html">Foglio 7 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

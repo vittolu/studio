@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it" class="mf" data-sheet="mf3">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematica finanziaria · Foglio 3: Costituzione di capitale e ammortamenti</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Matematica finanziaria · fogli di esercizi</a> · Foglio 3</div>
+<h1>Costituzione di capitale e ammortamenti</h1>
+<p class="lede">Capitolo 3: costituzione di un capitale (anche con cambi di tasso e sospensioni), ammortamento francese, italiano e americano, piani con rate assegnate, debito residuo, estinzione anticipata, usufrutto e nuda proprietà.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>Costituzione: S = R·s<sub>n|i</sub>; fondo dopo k rate F<sub>k</sub> = R·s<sub>k|i</sub></li><li>Ogni piano: R<sub>k</sub> = C<sub>k</sub> + I<sub>k</sub>; I<sub>k</sub> = i·D<sub>k−1</sub>; D<sub>k</sub> = D<sub>k−1</sub> − C<sub>k</sub>; S = ΣC<sub>k</sub> = ΣR<sub>k</sub>(1+i)<sup>−k</sup></li><li>Francese: R = S/a<sub>n|i</sub>; C<sub>k+1</sub> = C<sub>k</sub>(1+i); D<sub>k</sub> = R·a<sub>n−k|i</sub></li><li>Italiano: Q = S/n; R<sub>k</sub> = Q(1 + i(n − k + 1))</li><li>Americano: interessi i·S ogni anno; fondo Q = S/s<sub>n|i′</sub></li><li>Usufrutto e nuda proprietà: U<sub>k</sub> = ΣI<sub>j</sub>(1+i′)<sup>k−j</sup>, NP<sub>k</sub> = ΣC<sub>j</sub>(1+i′)<sup>k−j</sup>, V<sub>k</sub> = U<sub>k</sub> + NP<sub>k</sub></li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Costituzione di un capitale con cambio di tasso</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Tizio vuole costituire 8 200 € al tasso bimestrale effettivo dell’1.242%.<br>(a) Con 32 rate posticipate bimestrali, calcola la rata.<br>(b) Subito dopo il pagamento della sesta rata il tasso passa all’1.538% bimestrale e il piano viene aggiornato. Calcola la nuova rata.<br>(c) Quale capitale S′ accumulerebbe se mantenesse invariata la rata?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Una rata di costituzione, il fondo accumulato a metà strada e il ricalcolo del piano con il nuovo tasso.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Nella costituzione i versamenti devono avere come <b>montante</b> finale il capitale obiettivo: S = R·s<sub>n|i</sub>. Il tasso è già bimestrale come le rate.<div class="f">R = <span class="fr"><span>S</span><span>s<sub>32|1.242%</sub></span></span> = <span class="fr"><span>8 200</span><span>38.999399</span></span> = 210.26 €</div></li><li>(b) Prima di tutto: quanto c’è nel fondo dopo 6 rate? È il montante delle 6 rate al vecchio tasso: F<sub>6</sub> = R·s<sub>6|1.242%</sub> = 210.26·6.189414 = 1 301.38 €.</li><li>Dal momento 6 al momento 32 mancano 26 bimestri. Al nuovo tasso il fondo già accumulato crescerà fino a F<sub>6</sub>·1.01538<sup>26</sup> = 1 935.30 €. Il resto lo devono produrre le 26 nuove rate R′:<div class="f">F<sub>6</sub>(1+i′)<sup>26</sup> + R′·s<sub>26|1.538%</sub> = 8 200</div>R′ = (8 200 − 1 935.30)/31.671792 = <b>197.80 €</b>. È più bassa di R perché il tasso è salito: il denaro lavora di più al posto tuo.</li><li>(c) Rata invariata: S′ = F<sub>6</sub>(1+i′)<sup>26</sup> + R·s<sub>26|1.538%</sub> = 1 935.30 + 6 659.30 = <b>8 594.60 €</b>, più degli 8 200 € previsti.</li></ol>
+<div class="res"><b>Risultato.</b> (a) R = 210.26 €; (b) R′ = 197.80 €; (c) S′ = 8 594.60 €.</div><div class="warn"><b>Attenzione.</b> Il fondo F<sub>6</sub> si calcola sempre al tasso <b>vecchio</b>: il cambio di tasso vale solo dal momento 6 in poi.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Costituzione con sospensione dei versamenti</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Una persona vuole costituire 65 000 € con 20 versamenti annui posticipati al 6.75% composto. Subito dopo il versamento n. 6 sospende i versamenti per 3 anni, poi riprende con una nuova rata R′ per arrivare comunque al capitale alla scadenza prevista. Calcola R′.</p><p>(a) 2647.72 &nbsp; (b) 2047.82 &nbsp; (c) 3429.50 &nbsp; (d) 2317.52</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Ricostruire il calendario dei versamenti e imporre che il montante finale sia ancora 65 000 €.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Rata originaria: R = 65 000/s<sub>20|6.75%</sub> = 65 000/39.893571 = 1 629.34 €.</li><li>Fondo dopo il sesto versamento: F<sub>6</sub> = R·s<sub>6|6.75%</sub> = 11 581.91 €.</li><li>Calendario: versamenti in 1…6, nessun versamento in 7, 8, 9, poi R′ in 10, 11, …, 20, cioè <b>11</b> versamenti. Disegnarlo evita l’errore più comune (contarne 14 o 10).</li><li>Il fondo F<sub>6</sub> resta investito da 6 a 20, cioè 14 anni: diventa 11 581.91·1.0675<sup>14</sup> = 28 902.17 €. Le 11 rate R′ hanno montante R′·s<sub>11|6.75%</sub> in t = 20.<div class="f">R′ = <span class="fr"><span>65 000 − 28 902.17</span><span>15.576042</span></span> = 2 317.52 €</div></li></ol>
+<div class="res"><b>Risultato.</b> R′ = 2 317.52 € (risposta d).</div><div class="warn"><b>Attenzione.</b> Durante la sospensione il fondo continua a fruttare interessi: va capitalizzato fino alla scadenza, non fino alla ripresa dei versamenti.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Ammortamento francese: il piano completo</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Prestito di 10 000 € rimborsato in 4 anni con rate annue costanti posticipate al tasso dell’8%. Compila il piano di ammortamento (rata, quota interessi, quota capitale, debito residuo, debito estinto).</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il piano francese: rata costante, quote capitale crescenti, quote interessi decrescenti.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Rata costante: R = S/a<sub>4|8%</sub> = 10 000/3.312127 = 3 019.21 €.</li><li>Ogni riga si compila sempre nello stesso ordine: (1) <b>interessi</b> sul debito dell’anno prima: I<sub>k</sub> = i·D<sub>k−1</sub>; (2) <b>quota capitale</b>: C<sub>k</sub> = R − I<sub>k</sub>; (3) <b>debito residuo</b>: D<sub>k</sub> = D<sub>k−1</sub> − C<sub>k</sub>; (4) <b>debito estinto</b>: E<sub>k</sub> = E<sub>k−1</sub> + C<sub>k</sub>.</li><li>Prima riga: I<sub>1</sub> = 0.08·10 000 = 800.00; C<sub>1</sub> = 3 019.21 − 800.00 = 2 219.21; D<sub>1</sub> = 10 000 − 2 219.21 = 7 780.79.</li><li>Piano completo:<div class="tw"><table class=""><thead><tr><th>k</th><th>R<sub>k</sub></th><th>I<sub>k</sub></th><th>C<sub>k</sub></th><th>D<sub>k</sub></th><th>E<sub>k</sub></th></tr></thead><tbody><tr><td>1</td><td>3 019.21</td><td>800.00</td><td>2 219.21</td><td>7 780.79</td><td>2 219.21</td></tr><tr><td>2</td><td>3 019.21</td><td>622.46</td><td>2 396.74</td><td>5 384.05</td><td>4 615.95</td></tr><tr><td>3</td><td>3 019.21</td><td>430.72</td><td>2 588.48</td><td>2 795.56</td><td>7 204.44</td></tr><tr><td>4</td><td>3 019.21</td><td>223.65</td><td>2 795.56</td><td>0.00</td><td>10 000.00</td></tr></tbody></table></div></li><li>Controlli che devi fare sempre: l’ultimo debito residuo è 0; la somma delle quote capitale è il prestito; le quote capitale crescono del fattore 1.08 (C<sub>2</sub> = C<sub>1</sub>·1.08 = 2 396.74).</li></ol>
+<div class="res"><b>Risultato.</b> Rata 3 019.21 €; il piano è nella tabella.</div><div class="warn"><b>Attenzione.</b> Gli interessi si calcolano sul debito residuo <b>dell’anno precedente</b> (D<sub>k−1</sub>), non su quello dopo il pagamento.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Ammortamento italiano</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Prestito di 12 000 € rimborsato in 4 anni con quote capitale costanti (ammortamento italiano) al 6% annuo. Compila il piano e verifica la formula R<sub>k</sub> = Q·(1 + i·(n − k + 1)).</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il piano italiano: quota capitale costante, rate decrescenti.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Quota capitale costante: Q = S/n = 12 000/4 = 3 000.00 €. Il debito scende di 3 000.00 € ogni anno.</li><li>Interessi sul debito precedente, rata = quota capitale + interessi:<div class="tw"><table class=""><thead><tr><th>k</th><th>R<sub>k</sub></th><th>I<sub>k</sub></th><th>C<sub>k</sub></th><th>D<sub>k</sub></th><th>E<sub>k</sub></th></tr></thead><tbody><tr><td>1</td><td>3 720.00</td><td>720.00</td><td>3 000.00</td><td>9 000.00</td><td>3 000.00</td></tr><tr><td>2</td><td>3 540.00</td><td>540.00</td><td>3 000.00</td><td>6 000.00</td><td>6 000.00</td></tr><tr><td>3</td><td>3 360.00</td><td>360.00</td><td>3 000.00</td><td>3 000.00</td><td>9 000.00</td></tr><tr><td>4</td><td>3 180.00</td><td>180.00</td><td>3 000.00</td><td>0.00</td><td>12 000.00</td></tr></tbody></table></div></li><li>Le rate scendono ogni anno della stessa cifra i·Q = 0.06·3 000.00 = 180.00 €.</li><li>Verifica con la formula, per k = 2: R<sub>2</sub> = 3 000.00·(1 + 0.06·(4 − 2 + 1)) = 3 000.00·1.18 = 3 540.00 €. Torna con la tabella.</li></ol>
+<div class="res"><b>Risultato.</b> Il piano è nella tabella; rate da 3 720.00 a 3 180.00 €.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Ammortamento americano con fondo di costituzione</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Un prestito di 50 000 € dura 5 anni. Ogni anno il debitore paga solo gli interessi al 7%; il capitale si restituisce tutto alla scadenza. Per avere la somma, il debitore versa ogni anno una quota costante posticipata in un fondo che rende il 4%. Calcola la quota del fondo e l’esborso annuo totale.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Due operazioni separate: gli interessi al creditore e la costituzione del capitale in un fondo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Interessi al creditore ogni anno: i·S = 0.07·50 000 = 3 500.00 €.</li><li>Fondo: deve accumulare 50 000 € in 5 anni con versamenti posticipati al 4%, è una costituzione di capitale: Q = S/s<sub>5|4%</sub> = 50 000/5.416323 = 9 231.36 €.</li><li>Esborso annuo totale: 3 500.00 + 9 231.36 = <b>12 731.36 €</b>.</li><li>Confronto: un francese al 7% avrebbe rata 12 194.53 €, più bassa. Il fondo rende solo il 4% mentre il debito costa il 7%: tenere il capitale a debito costa più di quanto renda il fondo.</li></ol>
+<div class="res"><b>Risultato.</b> Quota del fondo 9 231.36 €, esborso annuo 12 731.36 €.</div><div class="warn"><b>Attenzione.</b> Il tasso del fondo (4%) e quello del prestito (7%) non si mescolano: interessi con il 7%, quota del fondo con il 4%.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es6">
+<div class="exh"><span class="num">6</span><h2>Quota capitale da rate assegnate</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Le rate annue di un piano di ammortamento triennale con rate posticipate al tasso annuo dell’11% sono R<sub>1</sub> = 500 €, R<sub>2</sub> = 400 €, R<sub>3</sub> = 600 €. Quanto vale la quota capitale C<sub>1</sub>?</p><p>(a) 133.52 &nbsp; (b) 366.48 &nbsp; (c) 377.85 &nbsp; (d) 500</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Non conosciamo il debito iniziale: va ricavato dalle rate.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Condizione di <b>chiusura finanziaria</b>: il debito iniziale è il valore attuale delle rate.<div class="f">S = 500·1.11<sup>−1</sup> + 400·1.11<sup>−2</sup> + 600·1.11<sup>−3</sup> = 1 213.81 €</div></li><li>Interessi del primo anno: I<sub>1</sub> = 0.11·1 213.81 = 133.52 €.</li><li>Quota capitale: C<sub>1</sub> = R<sub>1</sub> − I<sub>1</sub> = 500 − 133.52 = <b>366.48 €</b>.</li></ol>
+<div class="res"><b>Risultato.</b> C<sub>1</sub> = 366.48 € (risposta b).</div><div class="warn"><b>Attenzione.</b> La (a) 133.52 è la quota interessi I<sub>1</sub>, non la quota capitale: leggi bene cosa chiede il testo prima di rispondere.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="6"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es7">
+<div class="exh"><span class="num">7</span><h2>Ricavare il tasso da una riga del piano</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Di un piano di ammortamento con 5 rate annue posticipate sono noti I<sub>1</sub> = 4800, R<sub>1</sub> = 12 000 e D<sub>1</sub> = 52 800. A quale tasso è stato redatto il piano?</p><p>(a) 0.06 &nbsp; (b) 0.1 &nbsp; (c) 0.08 &nbsp; (d) dati insufficienti</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Usare le relazioni tra le colonne del piano per risalire al debito iniziale.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Quota capitale: C<sub>1</sub> = R<sub>1</sub> − I<sub>1</sub> = 12 000 − 4800 = 7 200.</li><li>Debito iniziale: D<sub>0</sub> = D<sub>1</sub> + C<sub>1</sub> = 52 800 + 7 200 = 60 000.</li><li>Tasso: I<sub>1</sub> = i·D<sub>0</sub> ⇒ i = 4800/60 000 = <b>0.08</b>.</li></ol>
+<div class="res"><b>Risultato.</b> i = 0.08 (risposta c).</div><div class="warn"><b>Attenzione.</b> La (b) 0.1 nasce dal dividere 4800 per 52 800 − 4800: si usa D<sub>0</sub>, non D<sub>1</sub>.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="7"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es8">
+<div class="exh"><span class="num">8</span><h2>Debito residuo, estinzione anticipata e rinegoziazione</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Mutuo di 100 000 € in 20 anni, ammortamento francese, rate annue al 5%.<br>(a) Calcola la rata.<br>(b) Subito dopo l’ottava rata, quanto serve per estinguere il debito?<br>(c) Se in quel momento il tasso viene rinegoziato al 3% per gli anni rimanenti, quale sarà la nuova rata?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il debito residuo come valore attuale delle rate che restano.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) R = 100 000/a<sub>20|5%</sub> = 100 000/12.462210 = 8 024.26 €.</li><li>(b) Il debito residuo dopo k rate è il valore attuale (al tasso del contratto) delle rate che mancano: D<sub>k</sub> = R·a<sub>n−k|i</sub>. Mancano 12 rate:<div class="f">D<sub>8</sub> = 8 024.26·a<sub>12|5%</sub> = 8 024.26·8.863252 = 71 121.02 €</div>Questa è la somma da pagare per estinguere subito (senza penali).</li><li>(c) Il nuovo piano è un francese di 71 121.02 € in 12 anni al 3%: R′ = 71 121.02/a<sub>12|3%</sub> = 71 121.02/9.954004 = <b>7 144.97 €</b>.</li><li>Hai già restituito 28 878.98 € di capitale su 100 000: nei primi anni del francese le quote capitale sono piccole, quindi il debito scende lentamente.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 8 024.26 €; (b) 71 121.02 €; (c) 7 144.97 €.</div><div class="warn"><b>Attenzione.</b> Il debito residuo si sconta al tasso <b>del contratto</b> (5%), non al nuovo tasso: il nuovo tasso serve solo per la nuova rata.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="8"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es9">
+<div class="exh"><span class="num">9</span><h2>Usufrutto e nuda proprietà</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Prestito di 10 000 € in 5 anni, ammortamento francese al 6%. Subito dopo il pagamento della seconda rata il creditore vende il credito a un investitore che lo valuta all’8%. Calcola il valore del credito (V<sub>2</sub>), dell’usufrutto (U<sub>2</sub>) e della nuda proprietà (NP<sub>2</sub>).</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il valore delle rate future diviso in due parti: le quote interessi (usufrutto) e le quote capitale (nuda proprietà).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Rata: R = 10 000/a<sub>5|6%</sub> = 2 373.96 €. Il piano è redatto al 6%, ma l’investitore valuta all’8%: interessi e quote capitale si prendono dal piano al 6%, lo sconto si fa all’8%.</li><li>Valore del credito: V<sub>2</sub> = R·a<sub>3|8%</sub> = 2 373.96·2.577097 = 6 117.94 €. È meno del debito residuo al 6% (6 345.63 €) perché chi compra vuole un rendimento più alto.</li><li>Usufrutto = valore attuale all’8% delle quote interessi future; nuda proprietà = valore attuale all’8% delle quote capitale future:<div class="tw"><table class=""><thead><tr><th>j</th><th>I<sub>j</sub></th><th>C<sub>j</sub></th><th>1.08<sup>−(j−2)</sup></th><th>I scontata</th><th>C scontata</th></tr></thead><tbody><tr><td>3</td><td>380.74</td><td>1 993.23</td><td>0.925926</td><td>352.54</td><td>1 845.58</td></tr><tr><td>4</td><td>261.14</td><td>2 112.82</td><td>0.857339</td><td>223.89</td><td>1 811.40</td></tr><tr><td>5</td><td>134.38</td><td>2 239.59</td><td>0.793832</td><td>106.67</td><td>1 777.86</td></tr></tbody></table></div></li><li>U<sub>2</sub> = 683.10 €, NP<sub>2</sub> = 5 434.84 €. Controllo: U<sub>2</sub> + NP<sub>2</sub> = 6 117.94 = V<sub>2</sub>.</li></ol>
+<div class="res"><b>Risultato.</b> V<sub>2</sub> = 6 117.94 €, U<sub>2</sub> = 683.10 €, NP<sub>2</sub> = 5 434.84 €.</div><div class="warn"><b>Attenzione.</b> Le quote I e C vengono dal piano originario (6%); il tasso di valutazione (8%) serve solo a scontarle.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="9"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es10">
+<div class="exh"><span class="num">10</span><h2>Le proprietà del francese</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>In un ammortamento francese al 5% con 6 rate annue la prima quota capitale è C<sub>1</sub> = 2 000 €. Calcola (a) C<sub>4</sub>; (b) il debito iniziale; (c) la rata.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Usare le relazioni del francese senza costruire tutta la tabella.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>(a) Nel francese le quote capitale crescono in progressione geometrica: C<sub>k+1</sub> = C<sub>k</sub>(1+i). Quindi C<sub>4</sub> = C<sub>1</sub>·1.05<sup>3</sup> = 2 000·1.157625 = <b>2 315.25 €</b>.</li><li>(b) Il debito è la somma delle quote capitale: S = C<sub>1</sub>(1 + 1.05 + … + 1.05<sup>5</sup>) = C<sub>1</sub>·s<sub>6|5%</sub> = 2 000·6.801913 = <b>13 603.83 €</b>.</li><li>(c) Prima rata = C<sub>1</sub> + I<sub>1</sub> = 2 000 + 0.05·13 603.83 = <b>2 680.19 €</b>. Controllo: S/a<sub>6|5%</sub> = 2 680.19 €.</li></ol>
+<div class="res"><b>Risultato.</b> (a) 2 315.25 €; (b) 13 603.83 €; (c) 2 680.19 €.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="10"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><a href="mf-2.html">← Foglio 2</a><a href="mf-4.html">Foglio 4 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>

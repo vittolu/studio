@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="it" class="mf" data-sheet="mf4">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematica finanziaria · Foglio 4: Obbligazioni e struttura per scadenza</title><style>
+:root{--bg:#f4f6f8;--surface:#fff;--fg:#15181e;--muted:#5b6372;--line:#dfe3e9;--accent:#2446c7;--c:#4338ca;
+--ok:#0f766e;--warn:#b45309;--font-display:"Avenir Next Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+--font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--font-math:"STIX Two Math","Cambria Math","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101318;--surface:#181c23;--fg:#e8ebf0;--muted:#9aa3b2;--line:#2a303a;--accent:#8ea6ff;--ok:#2dd4bf;--warn:#fbbf24;color-scheme:dark}}
+:root.st{--c:#b45309}@media (prefers-color-scheme:dark){:root.st{--c:#fbbf24}:root{--c:#a5b4fc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-left,0px)) 80px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.eyebrow a{color:inherit}
+h1{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:clamp(32px,5.5vw,50px);line-height:1;margin:6px 0 10px;color:var(--c);text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.how{border-left:3px solid var(--c);padding:6px 0 6px 14px;margin:0 0 22px;font-size:14.5px}
+.how b{font-weight:650}
+.bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin:0 0 18px;font-size:14px;color:var(--muted)}
+button.btn{font:inherit;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+button.btn:hover{border-color:var(--accent);color:var(--accent)}
+.formule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:4px 18px 10px;margin:0 0 30px}
+.formule summary{cursor:pointer;font-weight:700;padding:10px 0;font-family:var(--font-display);font-stretch:85%;font-size:18px}
+.formule ul{margin:0;padding-left:18px}.formule li{margin:6px 0}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px 14px;margin:0 0 18px;scroll-margin-top:12px}
+.ex.done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line))}
+.exh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.exh .num{font-family:var(--font-display);font-stretch:75%;font-weight:800;font-size:28px;line-height:1;color:var(--c)}
+.exh h2{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;margin:0;flex:1;min-width:12ch}
+.lvl{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:4px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.lvl.esame,.lvl.teoria{color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.text p{margin:6px 0}.text ol{margin:6px 0;padding-left:22px}.text li{margin:3px 0}
+.sol{margin-top:12px;border-top:1px dashed var(--line);padding-top:8px}
+.sol>summary{cursor:pointer;font-weight:650;color:var(--accent);padding:4px 0;list-style:none}
+.sol>summary::-webkit-details-marker{display:none}
+.sol>summary::before{content:"▸ ";}.sol[open]>summary::before{content:"▾ "}
+.sol h3{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px}
+.sol ol.steps{padding-left:22px;margin:4px 0}.sol ol.steps>li{margin:0 0 12px}
+.res{background:color-mix(in srgb,var(--ok) 10%,transparent);border-left:3px solid var(--ok);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--warn) 10%,transparent);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;font-size:15px}
+.idea{font-style:normal;margin:4px 0}
+.f{font-family:var(--font-math);font-size:18px;text-align:center;margin:10px 0;overflow-x:auto;line-height:2.1;white-space:nowrap}
+.f .note{font-family:var(--font-body);font-size:13px;color:var(--muted)}
+.m{font-family:var(--font-math);font-size:1.08em;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 2px;line-height:1.25}
+.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
+.ov{border-top:1px solid currentColor;padding:0 2px}
+.tw{overflow-x:auto;margin:8px 0}
+table{border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin:0 auto}
+th,td{border:1px solid var(--line);padding:4px 10px;text-align:right}th{background:color-mix(in srgb,var(--fg) 5%,transparent);font-weight:650}
+td:first-child,th:first-child{text-align:center}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;width:fit-content}
+.check input{width:17px;height:17px;accent-color:var(--ok)}
+nav.pn{display:flex;justify-content:space-between;gap:12px;margin-top:30px;font-size:14px}
+nav.pn a{color:var(--accent)}
+.index a.sheet{display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:0 0 10px;color:inherit;text-decoration:none}
+.index a.sheet:hover{border-color:var(--accent)}
+.index .t{font-family:var(--font-display);font-stretch:85%;font-weight:700;font-size:20px;color:var(--c)}
+.index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
+@media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
+.backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
+<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<div class="eyebrow"><a href="../#/fogli">Matematica finanziaria · fogli di esercizi</a> · Foglio 4</div>
+<h1>Obbligazioni e struttura per scadenza</h1>
+<p class="lede">Capitolo 4: prezzo di un titolo, YTM e sue ipotesi, rendimento realizzato, prezzi e tassi spot, bootstrap, tassi forward, duration e sensibilità del prezzo.</p>
+<div class="how"><b>Come usarlo.</b> Risolvi ogni esercizio su carta prima di aprire la soluzione. Se sbagli o ti blocchi, leggi la spiegazione, chiudila e rifai l’esercizio da capo. Spunta «Lo so rifare» solo quando ti riesce senza guardare.</div>
+<details class="formule"><summary>Le formule di questo foglio</summary><ul><li>Prezzo: P = Σ C<sub>k</sub>v(0,t<sub>k</sub>) + VN·v(0,t<sub>n</sub>)</li><li>Zero coupon: v(0,t) = P/100; i(0,t) = (100/P)<sup>1/t</sup> − 1</li><li>Forward: (1 + i(0,t<sub>2</sub>))<sup>t<sub>2</sub></sup> = (1 + i(0,t<sub>1</sub>))<sup>t<sub>1</sub></sup>(1 + i(0;t<sub>1</sub>,t<sub>2</sub>))<sup>t<sub>2</sub>−t<sub>1</sub></sup>; v(0;t<sub>1</sub>,t<sub>2</sub>) = v(0,t<sub>2</sub>)/v(0,t<sub>1</sub>)</li><li>YTM: P = Σ R<sub>k</sub>(1+y)<sup>−t<sub>k</sub></sup></li><li>Duration: D = Σ t<sub>k</sub>R<sub>k</sub>v(0,t<sub>k</sub>)/P; ΔP ≈ −D/(1+y)·P·Δy</li></ul></details>
+<div class="bar"><span id="prog"></span><button class="btn" id="all" type="button">Mostra tutte le soluzioni</button></div>
+<section class="ex" id="es1">
+<div class="exh"><span class="num">1</span><h2>Prezzo di un titolo con cedola</h2><span class="lvl base">Base</span></div>
+<div class="text"><p>Un titolo con valore nominale 100 paga cedole annue al tasso cedolare del 5% e scade tra 4 anni. Calcola il prezzo se il rendimento richiesto dal mercato (yield) è il 6%. Il titolo quota sopra o sotto la pari?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il prezzo come valore attuale dei flussi futuri (principio generale di valutazione).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Flussi: cedola = 5% di 100 = 5 € in t = 1, 2, 3, 4; in t = 4 anche il rimborso di 100. Totale in t = 4: 105.</li><li>Prezzo = valore attuale dei flussi al rendimento di mercato: P = 5·a<sub>4|6%</sub> + 100·1.06<sup>−4</sup>.<div class="f">P = 5·3.465106 + 100·0.792094 = 17.3255 + 79.2094 = 96.5349</div></li><li>Quota <b>sotto la pari</b> (sotto 100): la cedola (5%) è più bassa del rendimento chiesto dal mercato (6%), quindi per comprarlo l’investitore vuole uno sconto sul prezzo. Regola: cedola &lt; yield ⇒ P &lt; 100; cedola = yield ⇒ P = 100 (alla pari); cedola &gt; yield ⇒ P &gt; 100.</li></ol>
+<div class="res"><b>Risultato.</b> P = 96.5349, sotto la pari.</div><div class="warn"><b>Attenzione.</b> Il rimborso (100) arriva solo alla scadenza: non va scontato a ogni anno, solo una volta con v<sup>4</sup>.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="1"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es2">
+<div class="exh"><span class="num">2</span><h2>Struttura per scadenza da titoli senza cedola</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Sul mercato ci sono questi titoli senza cedola (valore nominale 100): BOT a 3 mesi prezzo 98.9; a 6 mesi 96.1; a 9 mesi 95.1; a un anno 92.6.<br>(a) Ricava la struttura per scadenza dei tassi spot su base annua.<br>(b) Calcola il prezzo di un titolo A con scadenza un anno, valore nominale 1000 €, cedole trimestrali di 60 €.<br>(c) Calcola la duration di A.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Dai prezzi degli zero coupon si ottengono i fattori di sconto v(0,t) e i tassi spot i(0,t); con quelli si valuta qualsiasi titolo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Un titolo senza cedola che paga 100 in t e costa P definisce il <b>prezzo a pronti</b> v(0,t) = P/100: quanto costa oggi 1 € disponibile in t. Il <b>tasso spot</b> annuo è il tasso composto che lo giustifica: P = 100·(1 + i(0,t))<sup>−t</sup>, quindi<div class="f">i(0,t) = (<span class="fr"><span>100</span><span>P</span></span>)<sup>1/t</sup> − 1</div></li><li>(a) Calcoli (t in anni):<div class="tw"><table class=""><thead><tr><th>t</th><th>prezzo</th><th>v(0,t)</th><th>i(0,t)</th></tr></thead><tbody><tr><td>0.25</td><td>98.9</td><td>0.9890</td><td>4.5237%</td></tr><tr><td>0.50</td><td>96.1</td><td>0.9610</td><td>8.2812%</td></tr><tr><td>0.75</td><td>95.1</td><td>0.9510</td><td>6.9283%</td></tr><tr><td>1.00</td><td>92.6</td><td>0.9260</td><td>7.9914%</td></tr></tbody></table></div>Ad esempio a 3 mesi: (100/98.9)<sup>4</sup> − 1 = 4.5237%. La curva non è monotona: è normale, i dati vengono dal mercato.</li><li>(b) A paga 60 in 0.25, 0.5, 0.75 e 1060 in 1. Ogni flusso si sconta con il <b>suo</b> fattore v(0,t), non con un unico tasso:<div class="f">P<sub>A</sub> = 60·0.989 + 60·0.961 + 60·0.951 + 1060·0.926 = 1 155.62 €</div></li><li>(c) Duration = media dei tempi pesata con i valori attuali dei flussi (calcolati con gli stessi v(0,t)):<div class="tw"><table class=""><thead><tr><th>t</th><th>flusso</th><th>v(0,t)</th><th>valore attuale</th><th>t·valore attuale</th></tr></thead><tbody><tr><td>0.25</td><td>60</td><td>0.9890</td><td>59.3400</td><td>14.8350</td></tr><tr><td>0.50</td><td>60</td><td>0.9610</td><td>57.6600</td><td>28.8300</td></tr><tr><td>0.75</td><td>60</td><td>0.9510</td><td>57.0600</td><td>42.7950</td></tr><tr><td>1.00</td><td>1 060</td><td>0.9260</td><td>981.5600</td><td>981.5600</td></tr></tbody></table></div><div class="f">D<sub>A</sub> = <span class="fr"><span>1 068.0200</span><span>1 155.6200</span></span> = 0.9242 anni</div></li><li>La duration è vicina a 1 perché quasi tutto il valore arriva alla scadenza (il rimborso). Un titolo senza cedola ha duration uguale alla sua scadenza.</li></ol>
+<div class="res"><b>Risultato.</b> (a) tassi spot 4.52%, 8.28%, 6.93%, 7.99%; (b) P<sub>A</sub> = 1 155.62 €; (c) D<sub>A</sub> = 0.9242 anni.</div><div class="warn"><b>Attenzione.</b> Il prezzo 92.6 diviso 100 è già il fattore di sconto: non serve ricalcolarlo dal tasso.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="2"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es3">
+<div class="exh"><span class="num">3</span><h2>Tasso spot da un titolo con cedola (bootstrap)</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Sul mercato ci sono: uno zero coupon a 6 mesi con prezzo 98.9; uno zero coupon a 1 anno con prezzo 96.3; un BTP a 1 anno e mezzo con cedole semestrali al tasso cedolare annuo del 7% e prezzo 106.5686 (valore nominale sempre 100). Calcola il tasso spot a un anno e mezzo i(0,1.5) su base annua.</p><p>(a) 2.5% &nbsp; (b) 9.8747% &nbsp; (c) 1.25% &nbsp; (d) 5.7131%</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Ricavare il fattore di sconto a 1.5 anni da un titolo che paga anche cedole intermedie, di cui conosciamo già lo sconto.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Il BTP paga cedole <b>semestrali</b>: tasso annuo 7% ⇒ 3.5 ogni semestre. Flussi: 3.5 in 0.5; 3.5 in 1; 103.5 in 1.5.</li><li>Il prezzo del BTP è il valore attuale dei suoi flussi, ciascuno con il suo fattore:<div class="f">106.5686 = 3.5·v(0,0.5) + 3.5·v(0,1) + 103.5·v(0,1.5)</div></li><li>Dagli zero coupon: v(0,0.5) = 0.989, v(0,1) = 0.963. L’unica incognita è v(0,1.5):<div class="f">v(0,1.5) = <span class="fr"><span>106.5686 − 3.5·0.989 − 3.5·0.963</span><span>103.5</span></span> = <span class="fr"><span>99.7366</span><span>103.5</span></span> = 0.963639</div></li><li>Tasso spot annuo: i(0,1.5) = v(0,1.5)<sup>−1/1.5</sup> − 1 = 0.963639<sup>−0.6667</sup> − 1 = <b>2.5000%</b>.</li></ol>
+<div class="res"><b>Risultato.</b> i(0,1.5) = 2.5000% (risposta a).</div><div class="warn"><b>Attenzione.</b> Le cedole sono semestrali: 3.5, non 7. Ed è il tasso <b>su base annua</b>: l’esponente è −1/1.5, non −1/3.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="3"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es4">
+<div class="exh"><span class="num">4</span><h2>Prezzo con la struttura dei prezzi a pronti</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>La struttura per scadenza dei prezzi a pronti è v(0,1) = 0.9434, v(0,2) = 0.8573, v(0,3) = 0.7722. Quanto vale oggi un titolo che paga 200 € in t = 1, 300 € in t = 2 e 600 € in t = 3?</p><p>(a) 909.191 &nbsp; (b) 1009.202 &nbsp; (c) 809.18 &nbsp; (d) dati insufficienti</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>L’applicazione diretta del principio di valutazione (teorema di linearità).</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Il prezzo di un flusso è la somma dei prezzi dei singoli pagamenti, e ciascun pagamento vale importo × prezzo a pronti della sua scadenza:<div class="f">P = 200·0.9434 + 300·0.8573 + 600·0.7722 = 188.68 + 257.19 + 463.32 = 909.190</div></li></ol>
+<div class="res"><b>Risultato.</b> P = 909.19 (risposta a).</div>
+</details>
+<label class="check"><input type="checkbox" data-k="4"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es5">
+<div class="exh"><span class="num">5</span><h2>Tassi forward (a termine)</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>I tassi spot sono i(0,1) = 3% e i(0,2) = 3.5% annui. Calcola il tasso forward i(0;1,2) e il prezzo a termine v(0;1,2). Spiega cosa rappresentano.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il tasso che oggi si può «bloccare» per un investimento che comincerà tra un anno.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Due strategie per investire 1 € per due anni devono dare lo stesso risultato (altrimenti ci sarebbe arbitraggio): (A) investire subito per 2 anni al tasso spot a 2 anni; (B) investire per 1 anno allo spot a 1 anno e reinvestire il secondo anno al tasso forward fissato oggi.<div class="f">(1 + i(0,2))<sup>2</sup> = (1 + i(0,1))·(1 + i(0;1,2))</div></li><li>i(0;1,2) = 1.035<sup>2</sup>/1.03 − 1 = 1.071225/1.03 − 1 = <b>4.0024%</b>. È più alto di entrambi gli spot: se la curva sale, il forward sta sopra.</li><li>Prezzo a termine: v(0;1,2) = v(0,2)/v(0,1) = 1.03/1.035<sup>2</sup> = 0.961516 = 1/(1 + i(0;1,2)). È il prezzo, concordato oggi, di 1 € disponibile in t = 2 da pagare in t = 1.</li></ol>
+<div class="res"><b>Risultato.</b> i(0;1,2) = 4.0024%; v(0;1,2) = 0.961516.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="5"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es6">
+<div class="exh"><span class="num">6</span><h2>Calcolare il rendimento a scadenza (YTM)</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Un titolo con valore nominale 100, cedola annua del 4% e scadenza 2 anni costa 98. Calcola il rendimento a scadenza (YTM). Quali ipotesi stanno dietro questo tasso?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Lo YTM è il TIR del titolo: il tasso che uguaglia il prezzo al valore attuale dei flussi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Equazione: 98 = 4·v + 104·v<sup>2</sup>, con v = 1/(1 + y). Con due scadenze è un’equazione di secondo grado in v: 104v<sup>2</sup> + 4v − 98 = 0.</li><li>Soluzione positiva: v = (−4 + √(16 + 4·104·98))/(2·104) = (−4 + 201.9505)/208 = 0.951685.</li><li>y = 1/v − 1 = <b>5.0768%</b>. È più del 4% perché il titolo costa meno di 100.</li><li>Ipotesi dello YTM (dal programma, fine pag. 93): (1) il titolo si tiene <b>fino alla scadenza</b>; (2) le cedole incassate si <b>reinvestono allo stesso tasso y</b>; (3) l’emittente paga tutto (nessun default). Il limite: la seconda ipotesi di solito non è vera, quindi il rendimento effettivamente realizzato può essere diverso (esercizio 7).</li></ol>
+<div class="res"><b>Risultato.</b> YTM = 5.0768%.</div><div class="warn"><b>Attenzione.</b> Con più di due scadenze non c’è formula: si procede per tentativi come per il tasso di una rendita.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="6"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es7">
+<div class="exh"><span class="num">7</span><h2>Tasso di rendimento realizzato</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Compri a 95 un titolo con cedola annua del 3% (nominale 100) che scade tra 2 anni. La prima cedola la reinvesti per un anno al 2%. Calcola il rendimento effettivamente realizzato e confrontalo con lo YTM.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Quanto hai guadagnato davvero, dati i tassi di reinvestimento effettivi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Alla scadenza possiedi: la cedola del primo anno reinvestita, 3·1.02 = 3.06, più la cedola finale e il rimborso, 103. Totale 106.06 €.</li><li>Il rendimento realizzato è il tasso composto che trasforma 95 in 106.06 in 2 anni: (1 + r)<sup>2</sup> = 106.06/95 ⇒ r = <b>5.6608%</b>.</li><li>YTM: 95 = 3v + 103v<sup>2</sup> ⇒ v = 0.945927, y = 5.7163%.</li><li>Il realizzato è più basso dello YTM perché hai reinvestito la cedola al 2%, meno dello YTM: l’ipotesi «reinvestimento allo YTM» non è stata rispettata.</li></ol>
+<div class="res"><b>Risultato.</b> Rendimento realizzato 5.6608%, YTM 5.7163%.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="7"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es8">
+<div class="exh"><span class="num">8</span><h2>Duration di un titolo con cedola</h2><span class="lvl medio">Medio</span></div>
+<div class="text"><p>Titolo a 3 anni, nominale 100, cedola annua 6%, yield 5%. Calcola prezzo e duration. Quanto sarebbe la duration se il titolo fosse senza cedola?</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>Il «tempo medio» in cui arriva il valore del titolo.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Tabella (pesi = valore attuale del flusso / prezzo):<div class="tw"><table class=""><thead><tr><th>t</th><th>flusso</th><th>v</th><th>valore attuale</th><th>peso</th><th>t·peso</th></tr></thead><tbody><tr><td>1</td><td>6</td><td>0.952381</td><td>5.7143</td><td>0.0556</td><td>0.0556</td></tr><tr><td>2</td><td>6</td><td>0.907029</td><td>5.4422</td><td>0.0530</td><td>0.1060</td></tr><tr><td>3</td><td>106</td><td>0.863838</td><td>91.5668</td><td>0.8914</td><td>2.6742</td></tr></tbody></table></div></li><li>Prezzo = somma dei valori attuali = 102.7232 (sopra la pari: cedola 6% &gt; yield 5%).</li><li>D = Σ t·peso = <b>2.8358</b> anni.</li><li>Senza cedole c’è un solo flusso in t = 3, con peso 1: D = 3. Le cedole spostano «in avanti nel tempo» una parte del valore, quindi la duration di un titolo con cedola è sempre minore della sua scadenza.</li></ol>
+<div class="res"><b>Risultato.</b> P = 102.7232, D = 2.8358 anni; zero coupon: D = 3.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="8"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es9">
+<div class="exh"><span class="num">9</span><h2>Stima della variazione di prezzo con la duration</h2><span class="lvl esame">Da esame</span></div>
+<div class="text"><p>Un titolo (nominale 100) paga cedole annuali al tasso cedolare del 5.6%, quota alla pari e ha duration 4.82. Stima la variazione assoluta del prezzo per un aumento dello yield Δy = 1.1%.</p><p>(a) 5.302 &nbsp; (b) −5.302 &nbsp; (c) −5.0208 &nbsp; (d) 5.0208</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>L’uso della duration come misura della sensibilità del prezzo ai tassi.</p>
+<h3>Passo per passo</h3><ol class="steps"><li>Se il titolo quota <b>alla pari</b>, prezzo = 100 e yield = tasso cedolare = 5.6%.</li><li>Approssimazione al primo ordine (derivata del prezzo rispetto a y):<div class="f">ΔP ≈ −<span class="fr"><span>D</span><span>1 + y</span></span>·P·Δy</div></li><li>ΔP ≈ −4.82/1.056·100·0.011 = <b>−5.0208</b>. Il segno è negativo: se i tassi salgono, i prezzi delle obbligazioni scendono.</li><li>D/(1+y) si chiama duration modificata.</li></ol>
+<div class="res"><b>Risultato.</b> ΔP ≈ −5.0208 (risposta c).</div><div class="warn"><b>Attenzione.</b> La (b) −5.302 dimentica di dividere per (1 + y): usa D invece della duration modificata.</div>
+</details>
+<label class="check"><input type="checkbox" data-k="9"> Lo so rifare da solo, senza guardare</label>
+</section>
+<section class="ex" id="es10">
+<div class="exh"><span class="num">10</span><h2>La duration come indice di sensibilità</h2><span class="lvl teoria">Teoria da esame</span></div>
+<div class="text"><p>Definisci la duration di un’obbligazione e mostra perché è un indice di sensibilità del prezzo rispetto alle variazioni del tasso.</p></div>
+<details class="sol"><summary>Soluzione spiegata</summary>
+<h3>Cosa ti chiede</h3><p>La definizione e la derivazione in tre righe (domanda frequente nella Parte 2).</p>
+<h3>Passo per passo</h3><ol class="steps"><li><b>Definizione</b>: per un titolo con flussi R<sub>k</sub> alle scadenze t<sub>k</sub>, valutato al tasso y:<div class="f">D = Σ t<sub>k</sub>·w<sub>k</sub>, &nbsp; w<sub>k</sub> = R<sub>k</sub>(1+y)<sup>−t<sub>k</sub></sup> / P</div>cioè la media delle scadenze pesata con la quota di prezzo che arriva a ogni scadenza.</li><li><b>Sensibilità</b>: il prezzo è P(y) = Σ R<sub>k</sub>(1+y)<sup>−t<sub>k</sub></sup>. Deriviamo rispetto a y:<div class="f">P′(y) = Σ −t<sub>k</sub>R<sub>k</sub>(1+y)<sup>−t<sub>k</sub>−1</sup> = −<span class="fr"><span>1</span><span>1+y</span></span>·Σ t<sub>k</sub>R<sub>k</sub>(1+y)<sup>−t<sub>k</sub></sup> = −<span class="fr"><span>D·P</span><span>1+y</span></span></div></li><li>Quindi la variazione relativa del prezzo è ΔP/P ≈ −D/(1+y)·Δy: a parità di Δy, più è alta la duration più il prezzo si muove. Per questo la duration misura il rischio di tasso.</li><li>Casi da ricordare: zero coupon ⇒ D = scadenza; a parità di scadenza, cedola più alta ⇒ D più bassa.</li></ol>
+<div class="res"><b>Risultato.</b> D = media delle scadenze pesata con i valori attuali; P′(y) = −D·P/(1+y), quindi ΔP/P ≈ −D·Δy/(1+y).</div>
+</details>
+<label class="check"><input type="checkbox" data-k="10"> Lo so rifare da solo, senza guardare</label>
+</section>
+<nav class="pn"><a href="mf-3.html">← Foglio 3</a><a href="mf-5.html">Foglio 5 →</a></nav>
+</div><script>
+const KEY = "fogli-" + document.documentElement.dataset.sheet;
+let done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+const upd = () => { const n = document.querySelectorAll(".ex").length, k = Object.values(done).filter(Boolean).length;
+  const el = document.getElementById("prog"); if (el) el.textContent = `Sai fare ${k} esercizi su ${n}`; };
+document.querySelectorAll(".check input").forEach(cb => { const id = cb.dataset.k; cb.checked = !!done[id];
+  cb.closest(".ex").classList.toggle("done", cb.checked);
+  cb.addEventListener("change", () => { done[id] = cb.checked; cb.closest(".ex").classList.toggle("done", cb.checked);
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} upd(); }); });
+upd();
+const all = document.getElementById("all");
+if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
+  const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
+window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script></body></html>
