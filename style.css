@@ -86,6 +86,8 @@ h3{font-size:16px;font-weight:650;margin:22px 0 8px}
 .calm summary{cursor:pointer;font-weight:600}
 .calm .list{margin-top:8px}
 
+.slot .late{color:var(--warn);font-weight:650}
+.srow.late .t::after{content:" · da recuperare";color:var(--warn);font-size:12.5px}
 /* SESSIONE */
 .crumbs{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:14px}
 .crumbs a{text-decoration:none}

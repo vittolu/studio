@@ -50,11 +50,11 @@ const examStats = k => {
   const ss = study().filter(s => s.e === k);
   const c = ss.filter(s => st(s.id) === 'c').length;
   const r = ss.filter(s => st(s.id) === 'r').length;
-  const late = ss.filter(s => s.d < TODAY && !st(s.id)).length;
+  const late = ss.filter(s => s.d < TODAY && st(s.id) !== 'c').length;
   return { n: ss.length, c, r, late, pct: ss.length ? Math.round(100 * c / ss.length) : 0 };
 };
 const relevant = s => { const e = examOf(s); return !e || e.d >= TODAY; };
-const behind = () => study().filter(s => s.d < TODAY && !st(s.id) && relevant(s))
+const behind = () => study().filter(s => s.d < TODAY && st(s.id) !== 'c' && relevant(s))
   .sort((a, b) => ((examOf(a) || {}).d || '9').localeCompare((examOf(b) || {}).d || '9') || a.d.localeCompare(b.d));
 const nextExams = () => D.exams.filter(e => e.d >= TODAY && e.k !== 'TP2').sort((a, b) => a.d.localeCompare(b.d));
 const link = it => it.u
@@ -74,23 +74,35 @@ function vOggi() {
       <div class="sub">${longDate(e.d)} · capito ${x.c} su ${x.n} sessioni</div>
       <div class="bar"><i style="width:${x.pct}%"></i></div></a>`;
   }
+  const carry = behind();
+  const exLeft = [], seenEx = new Set();
+  for (const x of study().filter(x => x.d < TODAY && st(x.id) === 'c' && relevant(x))) {
+    for (const sh of x.sheets || []) { const d = sheetDone(sh.c); for (const e of sh.ex) if (!d[e.n] && !seenEx.has(sh.c + ':' + e.n)) { seenEx.add(sh.c + ':' + e.n); exLeft.push({ s: x, sh, e }); } }
+  }
+  const leftToday = today.filter(s => !isExam(s) && st(s.id) !== 'c').length + carry.length + exLeft.length;
+  if (carry.length) {
+    h += `<h2>Da recuperare</h2><p class="muted" style="margin:-6px 0 12px;font-size:15px">Non le hai ancora segnate «Capito», quindi tornano qui ogni giorno finché non le chiudi. Parti da queste: in cima c'è l'esame più vicino.</p><div class="slots">`;
+    for (const s of carry) h += slot(s, true);
+    h += '</div>';
+  }
+  if (exLeft.length) {
+    h += `<h2>Esercizi rimasti</h2><p class="muted" style="margin:-6px 0 12px;font-size:15px">Vengono da sessioni già chiuse, ma non li hai ancora spuntati. Restano qui finché non li sai rifare da solo.</p><div class="card"><ul class="items" style="margin:0">`;
+    for (const { s, sh, e } of exLeft) {
+      h += `<li><input class="ck" type="checkbox" data-act="ex" data-c="${esc(sh.c)}" data-n="${e.n}" aria-label="Lo so rifare">
+        <span class="txt"><a href="${esc(sh.u)}#es${e.n}">${esc(sh.c)} · Esercizio ${e.n}: ${esc(e.t)}</a><span class="h">dalla sessione del ${shortDate(s.d)} · ${esc(e.v)}</span></span></li>`;
+    }
+    h += '</ul></div>';
+  }
   if (today.length) {
-    const left = today.filter(s => !isExam(s) && !st(s.id)).length;
-    h += `<h2>${left ? `Le sessioni di oggi` : 'Oggi hai finito 🎉'}</h2><div class="slots">`;
+    h += `<h2>${leftToday ? 'Le sessioni di oggi' : 'Oggi hai finito 🎉'}</h2><div class="slots">`;
     for (const s of today) h += slot(s);
     h += '</div>';
   } else {
     const nx = S.find(s => s.d > TODAY);
-    h += `<div class="empty">Oggi non hai sessioni in programma.${nx ? `<br>La prossima è ${longDate(nx.d).toLowerCase()}.` : ''}</div>`;
+    h += `<div class="empty">Oggi non hai sessioni nuove in programma.${nx ? `<br>La prossima è ${longDate(nx.d).toLowerCase()}.` : ''}</div>`;
   }
-  const b = behind();
-  if (b.length) {
-    h += `<details class="calm"><summary>Sono rimaste indietro ${b.length} ${b.length === 1 ? 'sessione' : 'sessioni'}</summary>
-      <p class="muted" style="margin:6px 0 0">Nessun problema. Non serve recuperarle tutte: in cima ci sono quelle dell'esame più vicino, inizia da lì quando hai un buco libero.</p>
-      <div class="list">${b.slice(0, 12).map(mini).join('')}</div>${b.length > 12 ? `<p class="muted">…e altre ${b.length - 12} nel <a href="#/piano">piano</a>.</p>` : ''}</details>`;
-  }
-  const r = study().filter(s => st(s.id) === 'r');
-  if (r.length) h += `<div class="calm">Hai <a href="#/rivedere">${r.length} ${r.length === 1 ? 'sessione' : 'sessioni'} da rivedere</a>.</div>`;
+  const r = study().filter(s => st(s.id) === 'r' && s.d >= TODAY);
+  if (r.length) h += `<div class="calm">Hai anche <a href="#/rivedere">${r.length} ${r.length === 1 ? 'sessione' : 'sessioni'} da rivedere</a>.</div>`;
   const tomorrow = S.find(s => s.d > TODAY);
   if (tomorrow) {
     const d = tomorrow.d, list = S.filter(s => s.d === d);
@@ -98,13 +110,13 @@ function vOggi() {
   }
   return h;
 }
-function slot(s) {
+function slot(s, late) {
   if (isExam(s)) {
     return `<a class="card slot" data-e="${esc(s.e)}" href="#/s/${s.id}"><div class="when"><span class="fascia">${esc(s.f)}</span>${tag(s.e)}</div>
       <div class="ttl">${esc(s.title)}</div><p class="goal">${esc((examOf(s) || {}).f || '')}</p></a>`;
   }
   return `<a class="card slot${st(s.id) === 'c' ? ' done' : ''}" data-e="${esc(s.e || '')}" href="#/s/${s.id}">
-    <div class="when"><span class="fascia">${esc(s.f)}${s.h ? ` · ${s.h} ${s.h === 1 ? 'ora' : 'ore'}` : ''}</span><span class="row" style="margin:0;gap:8px">${tag(s.e)}${pill(s.id)}</span></div>
+    <div class="when"><span class="fascia">${late ? `<span class="late">Era per ${shortDate(s.d)}</span> · ` : esc(s.f)}${s.h ? `${late ? '' : ' · '}${s.h} ${s.h === 1 ? 'ora' : 'ore'}` : ''}</span><span class="row" style="margin:0;gap:8px">${tag(s.e)}${pill(s.id)}</span></div>
     <div class="ttl">${esc(s.title)}</div><p class="goal">${esc(s.obj)}</p></a>`;
 }
 function mini(s) {
@@ -118,6 +130,7 @@ function vSession(id) {
   let h = `<div class="crumbs"><a href="#/">← Oggi</a><a href="#/piano?d=${s.d}">Vedi nel piano</a></div>
     <div class="meta" data-e="${esc(s.e || '')}">${tag(s.e)}<span>${longDate(s.d)} · ${esc(s.f)}</span>${s.h ? `<span>${s.h} ${s.h === 1 ? 'ora' : 'ore'}</span>` : ''}<span>${esc(s.t)}</span></div>
     <h1>${esc(s.title)}</h1>`;
+  if (!isExam(s) && s.d < TODAY && st(id) !== 'c' && relevant(s)) h += `<div class="calm" style="margin:0 0 4px">Questa sessione era per ${longDate(s.d).toLowerCase()}. Finché non la segni «Capito» te la ripropongo ogni giorno in «Oggi».</div>`;
   if (isExam(s)) {
     const e = examOf(s), n = daysTo(s.d);
     h += `<div class="goal-big" data-e="${esc(s.e)}"><b>${n >= 0 ? cap(inDays(n)) : 'Fatto'}</b>${esc(e ? e.f : '')}</div>
@@ -206,7 +219,7 @@ function vPiano(q) {
       const dt = pd(d);
       h += `<div class="day${d === TODAY ? ' today' : ''}" id="d-${d}"><div class="dd"><b>${dt.getDate()}</b>${F_WD.format(dt)}${d === TODAY ? ' · oggi' : ''}</div><div>`;
       for (const s of ss) {
-        h += `<a class="srow st-${st(s.id) || 'f'}${isExam(s) ? ' exam' : ''}" data-e="${esc(s.e || '')}" href="#/s/${s.id}"><span class="dot"></span><span class="f">${esc(s.f)}</span><span class="t">${esc(s.title)}</span></a>`;
+        h += `<a class="srow st-${st(s.id) || 'f'}${isExam(s) ? ' exam' : ''}${!isExam(s) && s.d < TODAY && st(s.id) !== 'c' && relevant(s) ? ' late' : ''}" data-e="${esc(s.e || '')}" href="#/s/${s.id}"><span class="dot"></span><span class="f">${esc(s.f)}</span><span class="t">${esc(s.title)}</span></a>`;
       }
       h += '</div></div>';
     }
@@ -224,7 +237,7 @@ function vEsami() {
       <div class="cd">${past ? '<span>passato</span>' : `<b>${n}</b><span>${n === 1 ? 'giorno' : 'giorni'}</span>`}</div></div>
       <p class="fmt">${esc(e.f)}</p>`;
     if (x.n) {
-      h += `<div class="bar"><i style="width:${x.pct}%"></i></div><div class="stats"><span><b>${x.c}</b> su ${x.n} capite</span>${x.r ? `<span><b>${x.r}</b> da rivedere</span>` : ''}${x.late && !past ? `<span><b>${x.late}</b> rimaste indietro</span>` : ''}</div>
+      h += `<div class="bar"><i style="width:${x.pct}%"></i></div><div class="stats"><span><b>${x.c}</b> su ${x.n} capite</span>${x.r ? `<span><b>${x.r}</b> da rivedere</span>` : ''}${x.late && !past ? `<span><b>${x.late}</b> da recuperare</span>` : ''}</div>
         <div class="row"><button class="btn" data-act="goplan" data-k="${e.k}" type="button">Vedi le sessioni</button></div>`;
     }
     h += '</div>';
