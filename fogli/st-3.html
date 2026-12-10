@@ -59,7 +59,7 @@ nav.pn a{color:var(--accent)}
 .index .d{color:var(--muted);font-size:14px}.index .pr{float:right;font-size:13px;color:var(--muted)}
 @media print{body{background:#fff;font-size:12pt}.bar,.check,nav.pn{display:none}.ex{break-inside:avoid-page;border-color:#bbb}.sol>summary{display:none}}
 .backapp{display:inline-block;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}.backapp:hover{text-decoration:underline}</style></head>
-<body><div class="wrap"><a class="backapp" href="../#/fogli">← Torna al sito di studio</a>
+<body><div class="wrap"><a class="backapp" href="../#/fogli" onclick="if(document.referrer.indexOf(location.origin)===0&&history.length>1){history.back();return false}">← Torna indietro</a>
 <div class="eyebrow"><a href="../#/fogli">Statistica · fogli di esercizi</a> · Foglio 3</div>
 <h1>Probabilità</h1>
 <p class="lede">Impostazione classica, unione e intersezione, probabilità condizionata, indipendenza, probabilità composte, probabilità totali e teorema di Bayes.</p>
