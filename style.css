@@ -195,3 +195,6 @@ textarea:focus{outline:2px solid color-mix(in srgb,var(--accent) 50%,transparent
 .empty{color:var(--muted);text-align:center;padding:30px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.top,.foot,.verdict,.pager{display:none}}
+
+.calm.fake{background:#fff3cd;color:#5c4400;margin:0 0 18px}
+.calm.fake a{font-weight:600}

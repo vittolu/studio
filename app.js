@@ -7,7 +7,10 @@ const app = document.getElementById('app');
 const pad = n => String(n).padStart(2, '0');
 const iso = dt => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
 const pd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-const TODAY = new URLSearchParams(location.search).get('oggi') || iso(new Date());
+// La data si ricalcola a ogni schermata: una scheda lasciata aperta da ieri passa da sola a oggi.
+const FAKE = new URLSearchParams(location.search).get('oggi');
+let TODAY = FAKE || iso(new Date());
+const refreshToday = () => { const t = FAKE || iso(new Date()); const ch = t !== TODAY; TODAY = t; return ch; };
 const daysTo = s => Math.round((pd(s) - pd(TODAY)) / 864e5);
 const F_LONG = new Intl.DateTimeFormat('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
 const F_DAY = new Intl.DateTimeFormat('it-IT', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -268,6 +271,7 @@ function vRivedere() {
 
 /* ---------- router ---------- */
 function render() {
+  refreshToday();
   load();
   const raw = location.hash.replace(/^#\/?/, '');
   const [path, qs] = raw.split('?');
@@ -280,6 +284,7 @@ function render() {
   else if (seg[0] === 'fogli') { html = vFogli(); tab = 'fogli'; }
   else if (seg[0] === 'rivedere') { html = vRivedere(); tab = ''; }
   else html = vOggi();
+  if (FAKE) html = `<div class="calm fake">Stai guardando il sito come se oggi fosse <b>${longDate(FAKE).toLowerCase()}</b> (data simulata nell'indirizzo). <a href="${location.pathname}${location.hash}">Torna alla data vera</a></div>` + html;
   app.innerHTML = html;
   document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   return { seg, q };
@@ -317,6 +322,11 @@ app.addEventListener('input', ev => {
   tmr = setTimeout(() => { load(); if (v.trim()) P.note[id] = v; else delete P.note[id]; save(); }, 300);
 });
 window.addEventListener('hashchange', () => go(true));
+// Scheda rimasta aperta: quando ci torni o passa la mezzanotte, si aggiorna al giorno nuovo.
+const dayCheck = () => { if (refreshToday()) rerenderKeep(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dayCheck(); });
+window.addEventListener('focus', dayCheck);
+setInterval(dayCheck, 60e3);
 window.addEventListener('pageshow', e => { if (e.persisted) rerenderKeep(); });
 window.addEventListener('storage', () => { if (document.activeElement && document.activeElement.id === 'note') return; rerenderKeep(); });
 go(false);
