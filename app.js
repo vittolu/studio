@@ -152,7 +152,10 @@ function vSession(id) {
         h += `<li class="${on ? 'is-done' : ''}"><input class="ck" type="checkbox" data-act="lez" data-k="${k}" ${on ? 'checked' : ''} aria-label="Fatto"><span class="ic">${it.i}</span>
           <span class="txt">${link(it)}${it.h ? `<span class="h">${esc(it.h)}</span>` : ''}</span></li>`;
       });
-      h += '</ul></section>';
+      h += '</ul>';
+      const ex = examOf(s);
+      if (ex && ex.man && s.lez.some(it => it.i === '📘')) h += `<a class="man-link" href="#/manuale/${esc(ex.k)}">📘 Tutti i capitoli del manuale, sessione per sessione →</a>`;
+      h += '</section>';
     }
     if ((s.sheets && s.sheets.length) || (s.more && s.more.length)) {
       n++;
@@ -241,11 +244,26 @@ function vEsami() {
       <p class="fmt">${esc(e.f)}</p>`;
     if (x.n) {
       h += `<div class="bar"><i style="width:${x.pct}%"></i></div><div class="stats"><span><b>${x.c}</b> su ${x.n} capite</span>${x.r ? `<span><b>${x.r}</b> da rivedere</span>` : ''}${x.late && !past ? `<span><b>${x.late}</b> da recuperare</span>` : ''}</div>
-        <div class="row"><button class="btn" data-act="goplan" data-k="${e.k}" type="button">Vedi le sessioni</button></div>`;
+        <div class="row"><button class="btn" data-act="goplan" data-k="${e.k}" type="button">Vedi le sessioni</button>${e.man ? `<a class="btn" href="#/manuale/${e.k}">📘 Capitoli del manuale</a>` : ''}</div>`;
     }
     h += '</div>';
   }
   return h + '</div>';
+}
+
+function vManuale(k) {
+  const e = EX[k];
+  if (!e || !e.man) return `<div class="empty">Niente mappa del manuale per questo esame. <a href="#/esami">Torna agli esami</a></div>`;
+  let h = `<div class="crumbs"><a href="#/esami">← Esami</a></div><h1>${esc(e.n)}: cosa studiare sul manuale</h1>
+    <p class="muted" style="margin-top:-6px">${esc(e.manbook)}. I capitoli sono quelli dello «Schema d'uso del manuale» del docente, nell'ordine in cui li trovi nel piano. Quello che non è in elenco non lo studi.</p>
+    <ol class="man-list">`;
+  for (const [part, chap, id] of e.man) {
+    const s = BYID[id], done = st(id) === 'c';
+    h += `<li class="${done ? 'is-done' : ''}" data-e="${esc(k)}"><a href="#/s/${id}"><span class="mw">${s ? shortDate(s.d) : ''}${done ? ' · ✓' : ''}</span>
+      <span class="mc"><b>${esc(chap)}</b><span class="mp">${esc(part)}</span></span></a></li>`;
+  }
+  h += `</ol><p class="hint">Tocca una riga per aprire la sessione: lì trovi i paragrafi da saltare e le correzioni del docente.</p>`;
+  return h;
 }
 
 function vFogli() {
@@ -283,6 +301,7 @@ function render() {
   else if (seg[0] === 'esami') { html = vEsami(); tab = 'esami'; }
   else if (seg[0] === 'fogli') { html = vFogli(); tab = 'fogli'; }
   else if (seg[0] === 'rivedere') { html = vRivedere(); tab = ''; }
+  else if (seg[0] === 'manuale') { html = vManuale(seg[1]); tab = 'esami'; }
   else html = vOggi();
   if (FAKE) html = `<div class="calm fake">Stai guardando il sito come se oggi fosse <b>${longDate(FAKE).toLowerCase()}</b> (data simulata nell'indirizzo). <a href="${location.pathname}${location.hash}">Torna alla data vera</a></div>` + html;
   app.innerHTML = html;
