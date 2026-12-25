@@ -131,4 +131,7 @@ const all = document.getElementById("all");
 if (all) all.addEventListener("click", () => { const ds = [...document.querySelectorAll("details.sol")];
   const open = !ds.every(d => d.open); ds.forEach(d => d.open = open); all.textContent = open ? "Nascondi tutte le soluzioni" : "Mostra tutte le soluzioni"; });
 window.addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
+</script><script src="../sync.js?v=202612251200"></script><script>
+window.addEventListener("studio-sync", () => { try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { done = {}; }
+  document.querySelectorAll(".check input").forEach(cb => { cb.checked = !!done[cb.dataset.k]; cb.closest(".ex").classList.toggle("done", cb.checked); }); upd(); });
 </script></body></html>

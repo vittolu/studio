@@ -287,8 +287,51 @@ function vRivedere() {
   return h;
 }
 
+/* ---------- sincronizzazione ---------- */
+const SY = window.StudioSync;
+const SY_ERR = {
+  auth: 'Il codice non è più valido: è scaduto o è stato cancellato. Creane uno nuovo e incollalo qui.',
+  access: 'Il codice non può aprire l\'archivio dei progressi. Controlla di aver scelto «studio-progressi» e il permesso «Contents: Read and write».',
+  data: 'L\'archivio dei progressi non si legge. I progressi restano salvati qui: chiedi a Claude di controllarlo.',
+  offline: 'Ora non riesco a collegarmi. I progressi restano salvati qui e partono da soli appena torna la connessione.'
+};
+const NEWTOK = 'https://github.com/settings/personal-access-tokens/new?name=Studio&description=Sincronizza+i+progressi+del+sito+di+studio&target_name=vittolu&expires_in=90&contents=write';
+function syncLine() {
+  const s = SY.state();
+  if (s === 'off') return 'Dispositivo non collegato: i progressi restano solo qui. Collegalo';
+  if (s === 'ok') return `✓ Progressi sincronizzati alle ${new Date(SY.at()).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`;
+  if (s === 'wait') return 'Sincronizzo…';
+  return s === 'offline' ? 'Non connesso: i progressi sono salvati qui e partiranno da soli' : '⚠️ Sincronizzazione ferma: vedi cosa fare';
+}
+function vCollega() {
+  const s = SY.state();
+  let h = `<div class="crumbs"><a href="#/">← Oggi</a></div><h1>Sincronizzazione</h1>`;
+  if (SY_ERR[s]) h += `<div class="calm" role="alert">${SY_ERR[s]}</div>`;
+  if (SY.on() && s !== 'auth' && s !== 'access') {
+    return h + `<p>${s === 'ok' ? 'Questo dispositivo è collegato. Quello che segni qui compare anche sugli altri, e viceversa.' : esc(syncLine())}</p>
+      <section class="step"><div class="step-h"><h2>Collega un altro dispositivo</h2></div>
+        <p class="hint">Copia il link, mandalo solo a te stesso e aprilo sull'altro dispositivo. Chi ha quel link può leggere e cambiare i tuoi progressi: dopo l'uso cancella il messaggio.</p>
+        <div class="row"><button class="btn" data-act="sy-link" type="button">Copia il link</button><span id="sy-msg" class="muted" role="status"></span></div>
+        <textarea id="sy-out" rows="3" readonly hidden aria-label="Link per l'altro dispositivo"></textarea></section>
+      <div class="row"><button class="btn" data-act="sy-off" type="button">Scollega questo dispositivo</button></div>`;
+  }
+  return h + `<p>I progressi fatti qui si uniscono a quelli già salvati: non si perde niente.</p>
+    <section class="step"><div class="step-h"><h2>Hai già collegato un altro dispositivo?</h2></div>
+      <p class="hint">Su quello apri questa stessa pagina, premi «Copia il link» e apri il link qui.</p></section>
+    <section class="step"><div class="step-h"><h2>È il primo?</h2></div>
+      <ol><li>Apri <a href="${NEWTOK}" target="_blank" rel="noopener">questa pagina di GitHub</a>: è già quasi tutta compilata.</li>
+      <li>In «Repository access» scegli «Only select repositories» e poi <b>studio-progressi</b>.</li>
+      <li>Premi «Generate token» e copia il codice che inizia con <b>github_pat_</b>.</li>
+      <li>Incollalo qui.</li></ol>
+      <div class="notes"><textarea id="sy-code" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="Codice"></textarea></div>
+      <div class="row"><button class="btn" data-act="sy-on" type="button">Collega</button><span id="sy-msg" class="muted" role="status"></span></div></section>`;
+}
+
 /* ---------- router ---------- */
 function render() {
+  // Link «collega un altro dispositivo»: prendi il codice e toglilo subito dall'indirizzo.
+  const lk = location.hash.match(/^#\/collega\/(.+)/);
+  if (lk) { history.replaceState(null, '', location.pathname + location.search + '#/collega'); SY.connect(lk[1]); }
   refreshToday();
   load();
   const raw = location.hash.replace(/^#\/?/, '');
@@ -302,6 +345,7 @@ function render() {
   else if (seg[0] === 'fogli') { html = vFogli(); tab = 'fogli'; }
   else if (seg[0] === 'rivedere') { html = vRivedere(); tab = ''; }
   else if (seg[0] === 'manuale') { html = vManuale(seg[1]); tab = 'esami'; }
+  else if (seg[0] === 'collega') { html = vCollega(); tab = ''; }
   else html = vOggi();
   if (FAKE) html = `<div class="calm fake">Stai guardando il sito come se oggi fosse <b>${longDate(FAKE).toLowerCase()}</b> (data simulata nell'indirizzo). <a href="${location.pathname}${location.hash}">Torna alla data vera</a></div>` + html;
   app.innerHTML = html;
@@ -331,15 +375,35 @@ app.addEventListener('click', ev => {
   const act = b.dataset.act;
   if (act === 'st') { const id = curId(); setSt(id, st(id) === b.dataset.v ? '' : b.dataset.v); rerenderKeep(); }
   else if (act === 'filt') { filt.e = b.dataset.k; rerenderKeep(); }
+  else if (act === 'sy-on') { if (!/github_pat_/.test(document.getElementById('sy-code').value)) document.getElementById('sy-msg').textContent = 'Il codice deve iniziare con github_pat_'; else SY.connect(document.getElementById('sy-code').value); }
+  else if (act === 'sy-off') SY.disconnect();
+  else if (act === 'sy-link') {
+    const m = document.getElementById('sy-msg'), o = document.getElementById('sy-out');
+    navigator.clipboard.writeText(SY.link()).then(() => { m.textContent = 'Copiato! Aprilo sull\'altro dispositivo.'; }, () => { o.hidden = false; o.value = SY.link(); o.select(); m.textContent = 'Copia il testo qui sotto.'; });
+  }
   else if (act === 'goplan') { filt.e = b.dataset.k; location.hash = '#/piano'; }
 });
-let tmr;
+let tmr = 0, pend = null;
+const flushNote = () => { if (!pend) return; clearTimeout(tmr); const { id, v } = pend; pend = null; load(); if (v.trim()) P.note[id] = v; else delete P.note[id]; save(); };
 app.addEventListener('input', ev => {
   if (ev.target.id !== 'note') return;
-  const id = curId(), v = ev.target.value;
+  pend = { id: curId(), v: ev.target.value };
   clearTimeout(tmr);
-  tmr = setTimeout(() => { load(); if (v.trim()) P.note[id] = v; else delete P.note[id]; save(); }, 300);
+  tmr = setTimeout(flushNote, 300);
 });
+// Arrivano progressi da un altro dispositivo: aggiorna la pagina senza disturbare chi sta scrivendo.
+const syncUi = () => { document.getElementById('sy-line').textContent = syncLine(); };
+function refresh() {
+  const n = document.activeElement;
+  if (n && n.id === 'note') {
+    load();
+    const v = P.note[curId()] || '';
+    if (!pend && n.value.trim() !== v.trim()) { const p = n.selectionStart; n.value = v; n.setSelectionRange(p, p); }
+  } else rerenderKeep();
+}
+window.addEventListener('studio-sync-before', flushNote);
+window.addEventListener('studio-sync', refresh);
+window.addEventListener('studio-sync-state', ev => { syncUi(); if (ev.detail.changed && /^#\/collega/.test(location.hash)) rerenderKeep(); });
 window.addEventListener('hashchange', () => go(true));
 // Scheda rimasta aperta: quando ci torni o passa la mezzanotte, si aggiorna al giorno nuovo.
 const dayCheck = () => { if (refreshToday()) rerenderKeep(); };
@@ -347,8 +411,9 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) dayC
 window.addEventListener('focus', dayCheck);
 setInterval(dayCheck, 60e3);
 window.addEventListener('pageshow', e => { if (e.persisted) rerenderKeep(); });
-window.addEventListener('storage', () => { if (document.activeElement && document.activeElement.id === 'note') return; rerenderKeep(); });
+window.addEventListener('storage', ev => { if (ev.key === 'studio-sync') return; refresh(); });
 go(false);
+syncUi();
 if (location.hash.startsWith('#/piano')) go(true);
 
 /* ---------- backup ---------- */
@@ -368,10 +433,13 @@ document.getElementById('bk-load').addEventListener('click', ev => {
   const txt = document.getElementById('bk-text').value.trim();
   let obj;
   try { if (!txt.startsWith('STUDIO1:')) throw 0; obj = JSON.parse(b64d(txt.slice(8))); } catch (e) { msg.textContent = 'Il testo non sembra giusto: copialo di nuovo per intero.'; return; }
+  if (SY.on()) {   // con la sincronizzazione attiva si aggiunge, non si sostituisce
+    SY.add(obj); document.getElementById('bk-text').value = ''; msg.textContent = 'Progressi aggiunti.'; rerenderKeep(); return;
+  }
   if (!armed) { armed = true; ev.target.textContent = 'Sicuro? Premi di nuovo per sostituire'; return; }
   keys().forEach(k => localStorage.removeItem(k));
   Object.entries(obj).forEach(([k, v]) => { if (k === KEY || k.startsWith('fogli-')) localStorage.setItem(k, v); });
-  armed = false; ev.target.textContent = 'Carica (sostituisce i progressi di questo browser)';
+  armed = false; ev.target.textContent = 'Carica';
   document.getElementById('bk-text').value = '';
   msg.textContent = 'Progressi caricati.';
   rerenderKeep();

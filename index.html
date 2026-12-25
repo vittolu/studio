@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Studio · sessione invernale</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-<link rel="stylesheet" href="style.css?v=202612171200">
+<link rel="stylesheet" href="style.css?v=202612251200">
 </head>
 <body>
 <header class="top">
@@ -22,8 +22,9 @@
 </header>
 <main id="app" class="wrap" tabindex="-1"></main>
 <footer class="foot wrap">
+  <p><a id="sy-line" href="#/collega" role="status">Sincronizzazione</a></p>
   <details id="backup">
-    <summary>I progressi sono salvati in questo browser. Per spostarli su un altro PC…</summary>
+    <summary>Copia di riserva dei progressi (a mano)</summary>
     <div class="backup-in">
       <p><b>1.</b> Su questo PC premi <em>Copia i progressi</em>. <b>2.</b> Mandati il testo (mail, WhatsApp…). <b>3.</b> Sull'altro PC incollalo qui sotto e premi <em>Carica</em>.</p>
       <div class="row">
@@ -31,11 +32,12 @@
         <span id="bk-msg" class="muted" role="status"></span>
       </div>
       <textarea id="bk-text" rows="3" placeholder="Incolla qui il testo copiato dall'altro PC"></textarea>
-      <div class="row"><button class="btn" id="bk-load" type="button">Carica (sostituisce i progressi di questo browser)</button></div>
+      <div class="row"><button class="btn" id="bk-load" type="button">Carica</button></div>
     </div>
   </details>
 </footer>
-<script src="data.js?v=202612171200"></script>
-<script src="app.js?v=202612171200"></script>
+<script src="data.js?v=202612251200"></script>
+<script src="sync.js?v=202612251200"></script>
+<script src="app.js?v=202612251200"></script>
 </body>
 </html>
