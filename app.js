@@ -146,7 +146,7 @@ function vSession(id) {
       n++;
       const all = s.lez.every((_, k) => lezDone.includes(k));
       h += `<section class="step${all ? ' complete' : ''}"><div class="step-h"><span class="n">${n}</span><h2>Studia</h2></div>
-        ${s.disp ? `<a class="disp-card" data-e="${esc(s.e)}" href="${esc(s.disp.u)}"><span class="dt">📗 Parti da qui: la dispensa</span><b>${esc(s.disp.t)}</b><span class="dd">Il manuale spiegato semplice (${esc(s.disp.cap)}), con formule, crocette e ${s.disp.n} esercizi svolti</span></a>` : ''}
+        ${[s.disp, s.disp2].filter(Boolean).map((x, i) => `<a class="disp-card" data-e="${esc(s.e)}" href="${esc(x.u)}"><span class="dt">📗 ${i ? 'Poi la seconda dispensa' : 'Parti da qui: la dispensa'}</span><b>${esc(x.t)}</b><span class="dd">${x.dd ? esc(x.dd) : `Il manuale spiegato semplice (${esc(x.cap)}), con formule, crocette`} e ${x.n} esercizi svolti</span></a>`).join('')}
         <p class="hint">${s.disp ? 'Se un punto non ti è chiaro, qui sotto trovi il paragrafo del manuale e gli altri materiali. ' : ''}Apri i materiali in quest'ordine. Spunta ognuno quando l'hai finito.</p><ul class="items">`;
       s.lez.forEach((it, k) => {
         const on = lezDone.includes(k);
