@@ -146,7 +146,8 @@ function vSession(id) {
       n++;
       const all = s.lez.every((_, k) => lezDone.includes(k));
       h += `<section class="step${all ? ' complete' : ''}"><div class="step-h"><span class="n">${n}</span><h2>Studia</h2></div>
-        <p class="hint">Apri i materiali in quest'ordine. Spunta ognuno quando l'hai finito.</p><ul class="items">`;
+        ${s.disp ? `<a class="disp-card" data-e="${esc(s.e)}" href="${esc(s.disp.u)}"><span class="dt">📗 Parti da qui: la dispensa</span><b>${esc(s.disp.t)}</b><span class="dd">Il manuale spiegato semplice (${esc(s.disp.cap)}), con formule, crocette e ${s.disp.n} esercizi svolti</span></a>` : ''}
+        <p class="hint">${s.disp ? 'Se un punto non ti è chiaro, qui sotto trovi il paragrafo del manuale e gli altri materiali. ' : ''}Apri i materiali in quest'ordine. Spunta ognuno quando l'hai finito.</p><ul class="items">`;
       s.lez.forEach((it, k) => {
         const on = lezDone.includes(k);
         h += `<li class="${on ? 'is-done' : ''}"><input class="ck" type="checkbox" data-act="lez" data-k="${k}" ${on ? 'checked' : ''} aria-label="Fatto"><span class="ic">${it.i}</span>
@@ -268,7 +269,7 @@ function vManuale(k) {
 
 function vFogli() {
   let h = `<h1>Esercizi svolti</h1><p class="muted" style="margin-top:-6px">Esercizi con la soluzione spiegata passo per passo, da quelli base a quelli da esame. Le sessioni ti dicono quali fare; qui li trovi tutti.</p>`;
-  for (const [pre, nm] of [['MF', 'Matematica finanziaria'], ['ST', 'Statistica']]) {
+  for (const [pre, nm] of [['MF', 'Matematica finanziaria'], ['ST', 'Statistica'], ['FA', 'Finanza aziendale: dispense con esercizi']]) {
     h += `<h2>${nm}</h2><div class="sheets">`;
     for (const sh of D.sheets.filter(x => x.c.startsWith(pre))) {
       const k = Object.values(sheetDone(sh.c)).filter(Boolean).length, pct = Math.round(100 * k / sh.n);
