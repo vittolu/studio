@@ -146,8 +146,8 @@ function vSession(id) {
       n++;
       const all = s.lez.every((_, k) => lezDone.includes(k));
       h += `<section class="step${all ? ' complete' : ''}"><div class="step-h"><span class="n">${n}</span><h2>Studia</h2></div>
-        ${[s.disp, s.disp2].filter(Boolean).map((x, i) => `<a class="disp-card" data-e="${esc(s.e)}" href="${esc(x.u)}"><span class="dt">📗 ${i ? 'Poi la seconda dispensa' : 'Parti da qui: la dispensa'}</span><b>${esc(x.t)}</b><span class="dd">${x.dd ? esc(x.dd) : `Il manuale spiegato semplice (${esc(x.cap)}), con formule, crocette`} e ${x.n} esercizi svolti</span></a>`).join('')}
-        <p class="hint">${s.disp ? 'Se un punto non ti è chiaro, qui sotto trovi il paragrafo del manuale e gli altri materiali. ' : ''}Apri i materiali in quest'ordine. Spunta ognuno quando l'hai finito.</p><ul class="items">`;
+        ${[s.disp, s.disp2].filter(Boolean).map((x, i) => `<a class="disp-card" data-e="${esc(s.e)}" href="${esc(x.u)}"><span class="dt">📗 ${i ? 'Poi la seconda dispensa' : 'Parti da qui: la dispensa'}</span><b>${esc(x.t)}</b><span class="dd">${s.e !== 'FA' ? `${esc(x.dd || x.cap)}. ${x.n} esercizi e domande con risposta` : `${x.dd ? esc(x.dd) : `Il manuale spiegato semplice (${esc(x.cap)}), con formule, crocette`} e ${x.n} esercizi svolti`}</span></a>`).join('')}
+        <p class="hint">${!s.disp ? '' : s.e === 'FA' ? 'Se un punto non ti è chiaro, qui sotto trovi il paragrafo del manuale e gli altri materiali. ' : 'La dispensa basta per studiare. Qui sotto trovi le slide originali, se vuoi confrontare. '}Apri i materiali in quest'ordine. Spunta ognuno quando l'hai finito.</p><ul class="items">`;
       s.lez.forEach((it, k) => {
         const on = lezDone.includes(k);
         h += `<li class="${on ? 'is-done' : ''}"><input class="ck" type="checkbox" data-act="lez" data-k="${k}" ${on ? 'checked' : ''} aria-label="Fatto"><span class="ic">${it.i}</span>
@@ -269,7 +269,7 @@ function vManuale(k) {
 
 function vFogli() {
   let h = `<h1>Esercizi svolti</h1><p class="muted" style="margin-top:-6px">Esercizi con la soluzione spiegata passo per passo, da quelli base a quelli da esame. Le sessioni ti dicono quali fare; qui li trovi tutti.</p>`;
-  for (const [pre, nm] of [['MF', 'Matematica finanziaria'], ['ST', 'Statistica'], ['FA', 'Finanza aziendale: dispense con esercizi']]) {
+  for (const [pre, nm] of [['MF', 'Matematica finanziaria'], ['ST', 'Statistica'], ['FA', 'Finanza aziendale: dispense con esercizi'], ['TP', 'Tecnica professionale: dispense con casi e domande']]) {
     h += `<h2>${nm}</h2><div class="sheets">`;
     for (const sh of D.sheets.filter(x => x.c.startsWith(pre))) {
       const k = Object.values(sheetDone(sh.c)).filter(Boolean).length, pct = Math.round(100 * k / sh.n);
